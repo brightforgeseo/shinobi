@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { buttonVariants } from "@/components/ui/button";
 import type { ServicePage } from "@/lib/service-pages";
-import { relatedServices } from "@/lib/service-pages";
+import { relatedServices, visibleServiceFaqs } from "@/lib/service-pages";
 
 type Page = ServicePage & {
   name: string;
@@ -34,6 +34,32 @@ function Close({ s }: { s: Page }) {
             </li>
           ))}
         </ul>
+      </div>
+    </section>
+  );
+}
+
+function ServiceFaqs({ s }: { s: Page }) {
+  const faqs = visibleServiceFaqs(s);
+  if (s.shape === "answer" || faqs.length === 0) return null;
+  return (
+    <section className="border-b-[3px] border-ink bg-paper-2/40">
+      <div className="mx-auto grid max-w-7xl gap-8 px-5 py-14 sm:px-8 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <p className="font-mono text-xs tracking-[0.16em] text-manga-red">BEFORE WE START</p>
+          <h2 className="mt-3 font-display text-3xl">Questions worth answering.</h2>
+        </div>
+        <div className="divide-y-[3px] divide-ink border-y-[3px] border-ink lg:col-span-8">
+          {faqs.map((item) => (
+            <details key={item.q} className="group px-3 py-4">
+              <summary className="flex min-h-11 cursor-pointer list-none items-start justify-between gap-4">
+                <span className="font-display text-base">{item.q}</span>
+                <span className="font-display text-manga-red group-open:rotate-45">+</span>
+              </summary>
+              <p className="mt-3 max-w-prose text-sm leading-relaxed text-muted">{item.a}</p>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -671,6 +697,7 @@ export function ServiceBody({ s }: { s: Page }) {
         {s.jp}
       </span>
       <Body s={s} />
+      <ServiceFaqs s={s} />
       <Close s={s} />
     </div>
   );

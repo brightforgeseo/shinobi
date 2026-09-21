@@ -82,14 +82,17 @@ function Hero() {
                 </span>
               </p>
               <h1 className="mt-3 font-display text-[1.7rem] leading-[1.12] sm:mt-4 sm:text-4xl lg:text-[2.85rem]">
+                <span className="block text-[0.52em] tracking-[0.08em] text-paper/80">
+                  SEO AGENCY PHILIPPINES
+                </span>
                 THE PHONE HAS
                 <span className="block text-manga-red">TO RING.</span>
                 NOT JUST THE REPORT.
               </h1>
               <p className="manga-panel mt-3 max-w-md bg-paper/95 px-3 py-2 text-sm font-bold leading-relaxed text-ink sm:mt-5 sm:text-[1.05rem] sm:leading-[1.65]">
                 SEO and web development for games, film, music, design and
-                culture-led brands. Built in the Philippines for creative
-                businesses competing worldwide. Shinobi is a studio of{" "}
+                culture-led brands. Built in the Philippines for creative brands and businesses competing worldwide.
+                Shinobi is a studio of{" "}
                 <a
                   href={site.parentUrl}
                   className="font-bold text-manga-red underline underline-offset-4 hover:text-ink"

@@ -12,7 +12,7 @@ export const Route = createFileRoute("/seo-services/")({
       {
         name: "description",
         content:
-          "SEO services for creative and entertainment brands: technical SEO, content, authority, migrations and white-label support from the Philippines.",
+          "SEO services from the Philippines for creative industries and ambitious businesses: technical, content, ecommerce, B2B and international SEO.",
       },
     ],
   }),
@@ -30,10 +30,10 @@ function Page() {
         title="DISCOVERY FOR"
         red="CREATIVE WORK."
       >
-        Technical SEO, content, authority and web development for creative and
-        entertainment brands. We work around launches, catalogues, portfolios,
-        audiences and commercial routes, not generic content volume. Shinobi is
-        a studio of Bright Forge SEO.
+        Technical SEO, content, authority and web development for creative and entertainment brands.
+        The same commercial standard applies across creative industries and ambitious businesses.
+        We work around launches, catalogues, portfolios, products, audiences and
+        commercial routes, not generic content volume. Shinobi is a studio of Bright Forge SEO.
       </PageHero>
 
       <section className="border-b-[3px] border-ink">

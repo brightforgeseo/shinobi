@@ -123,6 +123,46 @@ export const services = [
     body: "We sit behind your account team: technical, content, local, reporting. Clear owners, no mystery tasks, no poaching the client.",
     outcomes: ["White-label reporting", "Scoped sprints", "Your name on the work"],
   },
+  {
+    slug: "ecommerce-seo",
+    group: "strategy" as const,
+    index: "11",
+    name: "Ecommerce SEO",
+    mangaName: "Catalogue Form",
+    lede: "Category, collection and product discovery for stores that need organic revenue without turning every page into the same template.",
+    body: "We map buying intent across collections, products, editorial and filters, then fix crawl waste and weak internal links before adding more pages.",
+    outcomes: ["Category ownership", "Product discovery", "Crawl control"],
+  },
+  {
+    slug: "saas-seo",
+    group: "strategy" as const,
+    index: "12",
+    name: "SaaS SEO",
+    mangaName: "Product Loop",
+    lede: "Search architecture for software products, platforms and tools. Connect use cases, features and integrations to qualified demand.",
+    body: "We stop software sites becoming a pile of feature pages and generic guides. Each route gets a job in the buyer journey, with product truth kept intact.",
+    outcomes: ["Use-case map", "Product-led content", "Demo intent"],
+  },
+  {
+    slug: "b2b-seo",
+    group: "strategy" as const,
+    index: "13",
+    name: "B2B SEO",
+    mangaName: "Buying Circle",
+    lede: "Commercial SEO for consultancies, agencies, service firms and complex offers where several people shape the decision.",
+    body: "We build pages around real buying questions, proof and decision stages so search supports qualified conversations rather than anonymous traffic.",
+    outcomes: ["Buyer-role mapping", "Service demand", "Qualified enquiries"],
+  },
+  {
+    slug: "international-seo",
+    group: "strategy" as const,
+    index: "14",
+    name: "International SEO",
+    mangaName: "World Route",
+    lede: "Market, language and country architecture for businesses competing beyond one location without cloning thin country pages.",
+    body: "We decide where separate market experiences are justified, protect canonical signals and build local relevance only where the offer and evidence support it.",
+    outcomes: ["Market ownership", "Hreflang planning", "Global crawl clarity"],
+  },
 ];
 
 export const industries = [
@@ -558,14 +598,14 @@ export const quotes = [
 export const notes = [
   {
     "slug": "six-month-seo-myth",
-    "title": "Six Month SEO Myth",
+    "title": "The Six-Month SEO Myth",
     "date": "",
     "excerpt": "Build an SEO timeline around verified changes, indexing, relevant searches and enquiries. Learn what to review before waiting or spending more.",
     "body": "Build an SEO timeline around verified changes, indexing, relevant searches and enquiries. Learn what to review before waiting or spending more."
   },
   {
     "slug": "audits-that-miss",
-    "title": "Audits That Miss",
+    "title": "SEO Audits That Miss the Point",
     "date": "",
     "excerpt": "Learn how to turn SEO audit warnings into prioritised tasks with evidence, clear owners, acceptance checks and live retests for creative websites.",
     "body": "Learn how to turn SEO audit warnings into prioritised tasks with evidence, clear owners, acceptance checks and live retests for creative websites."
@@ -579,42 +619,42 @@ export const notes = [
   },
   {
     "slug": "local-seo-small-business",
-    "title": "Local SEO Small Business",
+    "title": "Local SEO for Small Businesses",
     "date": "",
     "excerpt": "Prioritise accurate business details, useful local pages, genuine reviews and clear enquiry paths for your creative studio or venue.",
     "body": "Prioritise accurate business details, useful local pages, genuine reviews and clear enquiry paths for your creative studio or venue."
   },
   {
     "slug": "portfolio-rendering-checks",
-    "title": "Portfolio Rendering Checks",
+    "title": "Can Search Read Your Creative Portfolio?",
     "date": "",
     "excerpt": "Check your portfolio’s initial HTML, rendered content and Google crawler evidence to find missing project text and links without stripping out the motion.",
     "body": "Check your portfolio’s initial HTML, rendered content and Google crawler evidence to find missing project text and links without stripping out the motion."
   },
   {
     "slug": "game-website-search-ownership",
-    "title": "Game Website Search Ownership",
+    "title": "Mapping Search Ownership for a Game Website",
     "date": "",
     "excerpt": "Decide which game pages should own title, franchise, release, availability and support questions, when to add URLs and how to preserve useful links.",
     "body": "Decide which game pages should own title, franchise, release, availability and support questions, when to add URLs and how to preserve useful links."
   },
   {
     "slug": "collections-versus-categories",
-    "title": "Collections Versus Categories",
+    "title": "Seasonal Collections or Evergreen Categories?",
     "date": "",
     "excerpt": "Choose ecommerce collections and categories by buyer purpose, stock continuity, useful content and navigation, with a practical plan for retiring seasonal pages.",
     "body": "Choose ecommerce collections and categories by buyer purpose, stock continuity, useful content and navigation, with a practical plan for retiring seasonal pages."
   },
   {
     "slug": "video-performance-without-losing-design",
-    "title": "Video Performance Without Losing Design",
+    "title": "Improving Video Performance Without Losing the Design",
     "date": "",
     "excerpt": "Improve video website performance with repeatable tests for loading, encoding and playback, while preserving the visual quality of your creative work.",
     "body": "Improve video website performance with repeatable tests for loading, encoding and playback, while preserving the visual quality of your creative work."
   },
   {
     "slug": "ai-referrals-versus-citations",
-    "title": "AI Referrals Versus Citations",
+    "title": "AI Referrals Are Not Citation Share",
     "date": "",
     "excerpt": "Separate AI referral sessions, sampled citations and enquiries. Build repeatable measurement and choose the right work for your creative business.",
     "body": "Separate AI referral sessions, sampled citations and enquiries. Build repeatable measurement and choose the right work for your creative business."
@@ -649,7 +689,7 @@ export const notes = [
   },
   {
     "slug": "seo-cost-for-studios-philippines",
-    "title": "SEO Cost for Studios Philippines",
+    "title": "What SEO Costs for a Studio in the Philippines",
     "date": "",
     "excerpt": "Read Philippine SEO cost as scope and market bands, not a public Shinobi menu. Quezon City studio of Bright Forge SEO.",
     "body": "Read Philippine SEO cost as scope and market bands, not a public Shinobi menu. Quezon City studio of Bright Forge SEO."
@@ -670,7 +710,7 @@ export const notes = [
   },
   {
     "slug": "quezon-city-seo-studio",
-    "title": "Quezon City SEO Studio",
+    "title": "A Quezon City SEO Studio for Creative Work",
     "date": "",
     "excerpt": "A real Quezon City SEO studio for creative work, parented by Bright Forge SEO. No fake Cebu or Davao offices.",
     "body": "A real Quezon City SEO studio for creative work, parented by Bright Forge SEO. No fake Cebu or Davao offices."

@@ -17,6 +17,8 @@ export type ServiceShape =
 
 export type ServicePage = {
   slug: string;
+  seoTitle?: string;
+  metaDescription?: string;
   shape: ServiceShape;
   jp: string;
   heroTone: "paper" | "ink" | "red";
@@ -39,6 +41,10 @@ export type ServicePage = {
   avoid?: ServiceBlock[];
   faqs: ServiceFaq[];
 };
+
+export function visibleServiceFaqs(page: Pick<ServicePage, "faqs">) {
+  return Array.from(new Map(page.faqs.map((item) => [item.q, item])).values()).slice(0, 4);
+}
 
 export const servicePages: ServicePage[] = [
   {
@@ -634,13 +640,270 @@ export const servicePages: ServicePage[] = [
       { q: "Do you offer white label link building?", a: "Strategy, prospect review, outreach direction and quality control. We do not sell spam packages." },
     ],
   },
+  {
+    slug: "ecommerce-seo",
+    seoTitle: "Ecommerce SEO Services Philippines | Shinobi",
+    metaDescription: "Ecommerce SEO for categories, collections, products and technical crawl control. Build organic discovery around how customers actually shop.",
+    shape: "cluster",
+    jp: "商",
+    heroTone: "paper",
+    cta: "Show us the catalogue, the margins and where organic discovery breaks down.",
+    h1: "ECOMMERCE SEO.",
+    red: "MAKE THE CATALOGUE FINDABLE.",
+    intro: "Ecommerce SEO is not a request to write more product descriptions. It is the work of making a store understandable at every level: category, collection, product, variant, editorial guide and filtered view. We build that structure around real buying behaviour, then remove the technical waste that keeps search engines circling duplicate URLs. For fashion, art, merchandise, tickets, digital products and design-led retail, the brand still has to feel like itself. For larger catalogues and less glamorous products, the same rule applies: customers need a clear route from search to the right choice.",
+    pillars: [
+      { k: "Demand", v: "Match categories and collections to the way customers compare and buy." },
+      { k: "Control", v: "Keep filters, parameters, variants and discontinued products from wasting crawl." },
+      { k: "Merchandising", v: "Use internal links and editorial routes to move authority toward commercial pages." },
+    ],
+    whyTitle: "Stores lose organic revenue when the catalogue mirrors the database instead of the customer",
+    why: "A platform may create a URL for every filter, tag, variant and sort order. That is convenient for software and often terrible for search. Important categories compete with duplicates, products sit several clicks deep, seasonal collections vanish, and useful buying advice lives in a blog with no route back to the range. The answer is not to index everything or delete half the store. We decide which pages own demand, how products support them, and what should be consolidated, redirected, canonicalised or kept out of the index.",
+    includedTitle: "What ecommerce SEO covers",
+    included: [
+      { name: "Category and collection strategy", text: "Map commercial searches to pages that can help someone choose. Separate true category demand from filters that exist only for browsing, then give each valuable collection a clear purpose." },
+      { name: "Product discovery", text: "Improve product names, titles, copy, media context, availability signals and links without pasting generic keyword paragraphs onto every SKU." },
+      { name: "Faceted navigation and crawl control", text: "Review parameters, sort states, tags, pagination, canonicals, robots rules and internal links so useful filtered demand can rank without opening an infinite crawl space." },
+      { name: "Out-of-stock and discontinued handling", text: "Choose whether to keep, suggest alternatives, redirect or retire a product based on demand, links, return likelihood and the usefulness of the replacement." },
+      { name: "Editorial commerce", text: "Build buying guides, collection stories and comparison content only where they help a real decision, then connect them to relevant products and categories." },
+      { name: "Measurement that follows money", text: "Track organic landings, assisted product discovery, category performance and enquiries or sales. Rankings matter, but not all rankings carry equal commercial value." },
+    ],
+    whoTitle: "Useful for stores where choice, design and catalogue depth create search complexity",
+    who: [
+      { name: "Design-led and independent brands", text: "Protect tone, collection storytelling and visual identity while giving search engines enough structure to understand products and categories." },
+      { name: "Growing catalogues", text: "Create scalable rules before new products, variants and filters turn into duplicate pages and inconsistent metadata." },
+      { name: "Marketplaces and multi-brand retailers", text: "Clarify taxonomy, brands, categories, seller content and internal authority so the strongest pages do not compete with one another." },
+      { name: "Ticketing and digital products", text: "Handle dates, availability, editions, licences and expired inventory without sacrificing useful discovery paths." },
+    ],
+    processTitle: "From catalogue crawl to commercial fixes",
+    process: [
+      { name: "Map the store", text: "Crawl the live site, inspect templates and analytics, sample category and product journeys, and identify where the platform creates unnecessary URLs." },
+      { name: "Assign page ownership", text: "Match valuable search themes to categories, collections, products and guides. One clear owner per intent reduces cannibalisation and weak near-duplicates." },
+      { name: "Fix templates and pathways", text: "Write implementation notes for metadata, copy modules, schema, canonicals, filters, pagination, breadcrumbs and related-product links." },
+      { name: "Measure and expand", text: "Check indexation and commercial performance after release. Add new landing pages only when evidence supports a distinct customer need." },
+    ],
+    extraTitle: "Creative commerce needs structure without sameness",
+    extra: [
+      { name: "Keep the collection voice", text: "Useful search copy does not have to sound like a marketplace template. We work with the language customers use while preserving the brand's point of view." },
+      { name: "Let media do a job", text: "Images, video, sizing, materials, credits and product detail should help a decision. Performance work keeps rich presentation from hiding or slowing the catalogue." },
+    ],
+    faqs: [
+      { q: "Do we need unique copy on every product?", a: "Not automatically. Priority products need useful, accurate detail. Large variant sets need scalable rules. The aim is to help a buyer and distinguish the item, not manufacture hundreds of weak paragraphs." },
+      { q: "Should every filter be indexed?", a: "No. Some filters represent valuable demand, while many create thin duplicates or endless URL combinations. We choose indexable states from demand, inventory stability and page usefulness." },
+      { q: "What happens to discontinued products?", a: "It depends on demand, backlinks, replacement quality and whether the product may return. Options include keeping an informative page, linking alternatives, redirecting to a close match or returning a proper removal status." },
+      { q: "Can ecommerce SEO work with Shopify or WooCommerce?", a: "Yes. Platform limits differ, but category ownership, crawl control, internal links, useful product information and measurement remain the core work." },
+    ],
+  },
+  {
+    slug: "saas-seo",
+    seoTitle: "SaaS SEO Agency Philippines | Shinobi",
+    metaDescription: "SaaS SEO for product, feature, use-case and integration pages. Turn qualified search demand into trials, demos and informed product conversations.",
+    shape: "anatomy",
+    jp: "雲",
+    heroTone: "ink",
+    cta: "Bring the product, customer language and sales questions. We will map the search surface.",
+    h1: "SAAS SEO.",
+    red: "SEARCH THAT EXPLAINS THE PRODUCT.",
+    intro: "SaaS SEO fails when a company publishes a glossary around a product nobody can understand. Qualified buyers need clear answers about the problem, the workflow, the users, the integrations and the reasons this tool belongs on a shortlist. We design the search architecture around that decision. The result can support creative software, production tools, platforms, B2B systems or consumer subscriptions without forcing every product into the same playbook. Product truth comes first. Search makes it easier to discover and evaluate.",
+    pillars: [
+      { k: "Product", v: "Explain what the software changes in a user's work, not only what each feature is called." },
+      { k: "Intent", v: "Separate problem, solution, comparison, integration and purchase-stage searches." },
+      { k: "Activation", v: "Connect useful landings to demos, trials, signups and the next product action." },
+    ],
+    whyTitle: "Software sites often describe the interface but leave the buying job unanswered",
+    why: "Teams close to a product know every feature name and internal category. Searchers do not. They describe a blocked workflow, an outcome, a tool they already use, or an alternative they are considering. A good SaaS search system translates those questions into durable pages without promising capabilities the product does not have. It also keeps documentation, help content, blog posts, integration pages and commercial routes from competing for the same query.",
+    includedTitle: "The SaaS search system",
+    included: [
+      { name: "Product and category ownership", text: "Define the broad commercial page, the core product story and the search territory the homepage should own. This stops every feature page trying to rank for the category term." },
+      { name: "Use-case pages", text: "Create pages around a real workflow, audience or problem only when the product genuinely supports it. Each page explains the job, the fit and the path into the product." },
+      { name: "Feature and capability pages", text: "Turn important capabilities into clear pages with examples, limitations and connections to wider workflows. Avoid isolated feature stubs that repeat the navigation label." },
+      { name: "Integration and ecosystem search", text: "Handle integration pages as working product routes, not logo grids. Explain what connects, what passes between systems and who benefits." },
+      { name: "Comparison and alternative intent", text: "Answer evaluation searches with fair, current and specific comparisons. We will not invent competitor weaknesses or hide important fit differences." },
+      { name: "Documentation and editorial boundaries", text: "Keep support answers, developer documentation and thought leadership useful while assigning commercial intent to the pages best placed to convert it." },
+    ],
+    whoTitle: "Useful when the product is clearer inside the company than it is in search",
+    who: [
+      { name: "Creative and production software", text: "Explain visual, audio, publishing, workflow or collaboration tools in the language practitioners use without flattening the craft." },
+      { name: "B2B platforms", text: "Support several decision-makers with pages for use cases, integrations, security questions and commercial evaluation." },
+      { name: "New category products", text: "Build demand capture around the recognised problem while developing language for a product that does not fit an established keyword neatly." },
+      { name: "Mature products with content sprawl", text: "Resolve overlap across old blog posts, docs, launch pages, acquired features and regional versions before publishing another hundred articles." },
+    ],
+    processTitle: "How we move from product knowledge to search ownership",
+    process: [
+      { name: "Product truth session", text: "Review what the product does, who uses it, where it fits, which claims are evidenced and what sales or support teams keep explaining." },
+      { name: "Demand and competitor map", text: "Research category, workflow, integration and evaluation terms. Compare the search results with the product's real strengths and boundaries." },
+      { name: "Page ownership plan", text: "Assign each valuable intent to a durable route, identify content to merge or reposition, and define internal links through the buyer journey." },
+      { name: "Implementation and learning", text: "Ship priority page and template changes, then use qualified landings, product actions, demos and sales feedback to refine the map." },
+    ],
+    extraTitle: "Search should improve product understanding",
+    extra: [
+      { name: "No invented capabilities", text: "Keyword demand never authorises a feature claim. We use product documentation and current first-party evidence." },
+      { name: "No traffic theatre", text: "A high-volume glossary query may be less valuable than a smaller integration or use-case search that leads to product action." },
+    ],
+    faqs: [
+      { q: "Does a SaaS company need hundreds of blog posts?", a: "No. Most need stronger product, use-case, integration and evaluation pages first. Editorial content should support a real question and link into a useful product route." },
+      { q: "How do you measure SaaS SEO?", a: "Organic visibility and qualified landings are the start. We also look at trials, demos, signups, assisted conversions and the quality of sales conversations where tracking allows." },
+      { q: "Can we target competitor alternatives?", a: "Yes when the comparison is accurate and useful. We will not publish invented weaknesses, stale feature tables or pages that pretend every visitor should choose the same product." },
+      { q: "What if our category has low search volume?", a: "We map the problems, workflows and adjacent tools people already search for. The product can capture recognised demand while category language develops." },
+    ],
+  },
+  {
+    slug: "b2b-seo",
+    seoTitle: "B2B SEO Services Philippines | Shinobi",
+    metaDescription: "B2B SEO for consultancies, agencies, service firms and complex products. Build search visibility around qualified commercial decisions.",
+    shape: "grid",
+    jp: "業",
+    heroTone: "paper",
+    cta: "Tell us which conversations create revenue and which traffic wastes the sales team's time.",
+    h1: "B2B SEO.",
+    red: "QUALIFIED DEMAND, NOT EMPTY TRAFFIC.",
+    intro: "B2B SEO has to survive a longer decision. One person may discover the problem, another compares approaches, a specialist checks the detail and a budget owner decides whether the risk is acceptable. We build search coverage around those jobs instead of measuring success by raw sessions. That works for consultancies, agencies, production companies, professional services, software and technical suppliers. The language and proof change by market, but the commercial standard does not: a useful page should help the right buyer take a more informed next step.",
+    pillars: [
+      { k: "Buyers", v: "Map the questions different roles bring into the same decision." },
+      { k: "Proof", v: "Place credible evidence and useful detail where evaluation happens." },
+      { k: "Pipeline", v: "Measure enquiries, demos and opportunity quality alongside rankings." },
+    ],
+    whyTitle: "The page that attracts attention is not always the page that earns the conversation",
+    why: "A broad guide can introduce a problem, but a serious buyer eventually needs to understand the service, approach, fit, constraints and evidence. Many B2B sites leave those answers trapped in proposals or sales calls while the public site repeats vague claims. We turn recurring buying questions into clear commercial routes, connect them to relevant expertise and keep informational content in a supporting role. That helps search engines understand the offer and helps prospects arrive with better context.",
+    includedTitle: "What B2B SEO needs to own",
+    included: [
+      { name: "Service and solution architecture", text: "Give each offer a clear commercial job. Separate genuinely different services and buyer problems while merging pages that repeat the same promise under new labels." },
+      { name: "Industry and use-case relevance", text: "Create sector or use-case pages only when delivery, examples, constraints or buyer language meaningfully change. A swapped noun is not a strategy." },
+      { name: "Problem and evaluation content", text: "Answer the questions buyers research before a shortlist: approaches, risks, implementation, costs, alternatives, timelines and what good delivery looks like." },
+      { name: "Case evidence and expertise", text: "Connect outcomes, method, team knowledge and first-party experience to the pages where buyers assess risk. We use real evidence and do not manufacture client stories." },
+      { name: "Internal links through the decision", text: "Move readers from useful research into the relevant service, case, technical detail or contact route without bolting a sales paragraph onto every article." },
+      { name: "Commercial measurement", text: "Track the pages and themes that contribute to qualified enquiries, demos and opportunities. A smaller, better audience often matters more than a traffic spike." },
+    ],
+    whoTitle: "Designed for businesses where expertise has to be understood before it can be bought",
+    who: [
+      { name: "Consultancies and professional services", text: "Translate specialist thinking into clear service and problem ownership without publishing a generic framework library." },
+      { name: "Creative agencies and production studios", text: "Connect capabilities, sector experience, portfolio proof and location reach to the work the studio wants more of." },
+      { name: "Software and technical suppliers", text: "Support product research with use cases, integrations, implementation detail and buyer-role questions." },
+      { name: "Complex service firms", text: "Build a coherent path when several services, locations, specialists or delivery stages shape the final engagement." },
+    ],
+    processTitle: "A B2B search programme built around the sale",
+    process: [
+      { name: "Commercial interviews", text: "Identify high-value services, strongest-fit clients, disqualifiers, common objections and the questions that appear before a serious enquiry." },
+      { name: "Search and page map", text: "Match commercial and research demand to current pages, expose overlap and decide which gaps deserve a new route." },
+      { name: "Build priority owners", text: "Strengthen service and solution pages first, then add supporting evidence, case context and editorial content where it moves the decision forward." },
+      { name: "Review lead quality", text: "Compare rankings and landings with enquiry relevance, sales feedback and downstream opportunity data where available. Refine pages from evidence rather than volume alone." },
+    ],
+    extraTitle: "What strong B2B content avoids",
+    extra: [
+      { name: "Framework fog", text: "Named models are useful only when they clarify the buyer's decision. We do not publish interchangeable diagrams to look strategic." },
+      { name: "Artificial industry pages", text: "A sector page needs distinct problems, language, proof or delivery detail. Otherwise the service page should carry the intent." },
+    ],
+    faqs: [
+      { q: "How is B2B SEO different from consumer SEO?", a: "The decision often takes longer, involves more people and depends on expertise, proof and risk. Content has to support discovery, evaluation and internal agreement, not only a quick transaction." },
+      { q: "Should every industry have its own landing page?", a: "Only when the buyer language, service fit, evidence or delivery constraints genuinely differ. Thin pages with a changed industry name create little value and can compete with stronger service pages." },
+      { q: "Can SEO help with high-value services that have low search volume?", a: "Yes. Low volume can still carry high commercial value. We combine exact service demand with problem, comparison and evaluation searches, then judge success through lead quality as well as traffic." },
+      { q: "What should we measure?", a: "Rankings and organic landings, plus qualified enquiries, demos, assisted opportunities and sales feedback where systems allow. We do not call a traffic increase a commercial win on its own." },
+    ],
+  },
+  {
+    slug: "international-seo",
+    seoTitle: "International SEO Services Philippines | Shinobi",
+    metaDescription: "International SEO for businesses entering new markets. Plan country, language, hreflang, content and domain architecture without thin clones.",
+    shape: "timeline",
+    jp: "界",
+    heroTone: "ink",
+    cta: "Bring the target markets, current domains and commercial reality. We will separate expansion from duplication.",
+    h1: "INTERNATIONAL SEO.",
+    red: "ONE BRAND, CLEAR MARKET SIGNALS.",
+    intro: "International SEO is not a licence to clone a service page across country folders. Search engines need a clear reason to show one market or language version instead of another, and people need a page that reflects how the offer actually works where they are. We plan the technical and content architecture together: domains, subfolders, languages, hreflang, canonicals, internal links, local proof and market ownership. This suits Philippine businesses selling abroad, global creative teams, platforms, ecommerce brands and service firms with a real cross-border offer.",
+    pillars: [
+      { k: "Markets", v: "Choose countries and languages from commercial evidence, not a list of flags." },
+      { k: "Signals", v: "Align URLs, hreflang, canonicals, sitemaps and internal links." },
+      { k: "Relevance", v: "Adapt useful detail where the offer, audience or buying context changes." },
+    ],
+    whyTitle: "A new market needs more than a copied page and a local spelling change",
+    why: "Country pages become thin when the service, evidence, currency, process and contact path remain identical. They can also split authority across near-duplicates and leave search engines choosing the wrong version. At the other extreme, one global page may hide important differences in availability, language or buyer expectations. We determine whether a market deserves its own route, which elements need localisation and which claims should stay global. The architecture follows the business model, not the other way around.",
+    includedTitle: "What international SEO planning covers",
+    included: [
+      { name: "Market opportunity and fit", text: "Compare search demand, competition, current visibility, commercial access and the ability to serve each market. Interest alone does not make a country page viable." },
+      { name: "Domain and URL architecture", text: "Assess country domains, subdomains and subfolders against authority, operational control, localisation needs and long-term maintenance." },
+      { name: "Language and country targeting", text: "Define market and language combinations, translation ownership, hreflang relationships and fallbacks without treating language as a proxy for country." },
+      { name: "Localised commercial content", text: "Adapt service detail, examples, terminology, currency, delivery context and next steps where they genuinely differ. Preserve one clear brand voice." },
+      { name: "Technical implementation", text: "Write and test hreflang, canonicals, XML sitemaps, redirects, navigation and internal links. Every version must remain crawlable and internally reachable." },
+      { name: "Launch and monitoring", text: "Check indexing, selected canonicals, wrong-market landings, ranking movement and conversion behaviour after search engines recrawl the new structure." },
+    ],
+    whoTitle: "Useful when a business can genuinely serve more than one market",
+    who: [
+      { name: "Global creative teams", text: "Studios, production companies and agencies can clarify locations, capabilities and worldwide delivery without creating a doorway page for every city." },
+      { name: "Software and platforms", text: "Align product availability, language, pricing context, documentation and market routes while keeping the global product understandable." },
+      { name: "Ecommerce brands", text: "Coordinate storefronts, currencies, inventory, shipping, product variants and editorial content across real market experiences." },
+      { name: "Cross-border service firms", text: "Explain how delivery, time zones, contracts and local context work for each priority market without pretending to maintain offices that do not exist." },
+    ],
+    processTitle: "Build market ownership in the right order",
+    process: [
+      { name: "Confirm commercial reach", text: "List markets the business can serve now, the offer available in each, operational constraints and the proof that supports expansion." },
+      { name: "Research demand and SERPs", text: "Compare terminology, intent, competitors and result types by market. The same English phrase can carry a different buying job across countries." },
+      { name: "Choose architecture", text: "Lock domain, folder, language and template rules before pages multiply. Define canonical and hreflang behaviour with development owners." },
+      { name: "Build priority market pages", text: "Start with the markets and services that have a real commercial case. Add useful local detail and connect them into the global site structure." },
+      { name: "QA the implementation", text: "Crawl all variants, inspect source signals, test reciprocal hreflang, check sitemaps and make sure navigation exposes each intended version." },
+      { name: "Monitor and refine", text: "Watch which versions Google indexes and ranks, where users land, and whether leads match the intended market. Repair wrong signals before scaling further." },
+    ],
+    extraTitle: "Expansion without fictional localisation",
+    extra: [
+      { name: "No invented offices", text: "We state where the team is based and where the business serves. A target market does not become a physical location." },
+      { name: "No country-page factory", text: "New routes require a distinct market job and enough useful information to justify maintenance. Otherwise one strong global page is safer." },
+    ],
+    faqs: [
+      { q: "Do we need a separate website for every country?", a: "Usually not. Country domains can make sense for strong local operations, but subfolders often consolidate authority and simplify maintenance. The right choice depends on the business and current assets." },
+      { q: "What does hreflang do?", a: "It helps search engines understand equivalent language or country versions and serve the appropriate one. It does not replace canonicals, crawlable links or genuinely localised content." },
+      { q: "Can we target the UK, US and Australia with one English page?", a: "Sometimes. If the offer and content are genuinely the same, one strong global page may be better. Separate pages need meaningful market differences and correct technical signals." },
+      { q: "Should we translate with AI?", a: "Automation can assist, but market pages need accurate language, product facts, legal context and human review. A fast translation is not the same as useful localisation." },
+    ],
+  },
 ];
+
+const serviceSeo: Record<string, { seoTitle: string; metaDescription: string }> = {
+  "technical-seo": {
+    seoTitle: "Technical SEO Services Philippines | Shinobi",
+    metaDescription: "Technical SEO for crawlability, indexation, speed, JavaScript, schema and migrations. Clear fixes, implementation detail and release QA.",
+  },
+  "on-page-seo": {
+    seoTitle: "On-Page SEO Services Philippines | Shinobi",
+    metaDescription: "On-page SEO for service, product and portfolio pages. Align search intent, headings, internal links, copy and conversion paths.",
+  },
+  "content-seo": {
+    seoTitle: "Content SEO Services Philippines | Shinobi",
+    metaDescription: "Content SEO built around buyer intent, useful service pages and supporting articles. Research, briefs, optimisation and measured refreshes.",
+  },
+  "local-seo": {
+    seoTitle: "Local SEO Services Philippines | Shinobi",
+    metaDescription: "Local SEO for Philippine businesses that need calls, visits and enquiries. Google Business Profile, location pages, reviews and local search.",
+  },
+  "seo-audits": {
+    seoTitle: "SEO Audit Services Philippines | Shinobi",
+    metaDescription: "SEO audits that turn technical, content, authority and conversion findings into a prioritised plan with owners and implementation notes.",
+  },
+  "keyword-research": {
+    seoTitle: "SEO Keyword Research Philippines | Shinobi",
+    metaDescription: "Keyword research for commercial demand, page intent, content gaps, local modifiers and cannibalisation. Built for decisions, not keyword dumps.",
+  },
+  "link-building": {
+    seoTitle: "SEO Link Building Philippines | Shinobi",
+    metaDescription: "Relevance-led link building for brands worth citing. Research, publisher fit, prospect review and risk control without spam packages.",
+  },
+  "ai-search": {
+    seoTitle: "AI Search Optimisation Philippines | Shinobi",
+    metaDescription: "Improve visibility in AI answers and search with clear entities, answer-ready pages, structured data and sourceworthy evidence.",
+  },
+  "website-migration": {
+    seoTitle: "SEO Website Migration Philippines | Shinobi",
+    metaDescription: "Protect rankings during redesigns, replatforms and domain moves with URL mapping, redirects, staging QA and post-launch monitoring.",
+  },
+  "white-label": {
+    seoTitle: "White Label SEO Philippines | Shinobi",
+    metaDescription: "Senior white label SEO for agencies and studios. Technical, content, research, reporting and migration support under your brand.",
+  },
+};
 
 export function getServicePage(slug: string) {
   const page = servicePages.find((p) => p.slug === slug);
   const meta = services.find((s) => s.slug === slug);
   if (!page || !meta) return null;
-  return { ...meta, ...page };
+  return { ...meta, ...page, ...serviceSeo[slug] };
 }
 
 export function relatedServices(slug: string) {

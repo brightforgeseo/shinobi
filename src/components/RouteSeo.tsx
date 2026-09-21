@@ -2,6 +2,7 @@ import { useRouterState } from "@tanstack/react-router";
 import { pageGraph, seoPolicy, cleanPath } from "@/lib/technical-seo";
 import { faqs as homeFaqs } from "@/lib/site-data";
 import { publicRoutes } from "@/lib/public-routes";
+import { visibleServiceFaqs } from "@/lib/service-pages";
 export function RouteSeo() {
   const { pathname, matches } = useRouterState({ select: state => ({ pathname: state.location.pathname, matches: state.matches }) });
   const policy = seoPolicy(pathname, publicRoutes);
@@ -14,7 +15,7 @@ export function RouteSeo() {
   const path = cleanPath(pathname);
   // Match the rendered templates, not every FAQ sitting in the source data.
   const faqs = path === "/" ? homeFaqs : path.startsWith("/seo-services/")
-    ? data?.shape === "answer" ? (data.faqs || []).slice(0, 4) : []
+    ? data?.faqs ? visibleServiceFaqs({ faqs: data.faqs }) : []
     : /^\/(industries|development)(\/|$)/.test(path) ? data?.faqs || [] : [];
   const schemaTitle = data?.article?.title || title;
   return <>

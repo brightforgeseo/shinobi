@@ -3,7 +3,6 @@ import { PageHero } from "@/components/content/PageHero";
 import { ServiceBody } from "@/components/content/ServiceBody";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { getServicePage } from "@/lib/service-pages";
-import { toMetaDescription } from "@/lib/meta";
 import { industries } from "@/lib/site-data";
 
 export const Route = createFileRoute("/seo-services/$slug")({
@@ -15,10 +14,12 @@ export const Route = createFileRoute("/seo-services/$slug")({
   component: Page,
   head: ({ loaderData }) => ({
     meta: [
-      { title: `${loaderData?.name ?? "SEO"} Philippines | Shinobi` },
+      { title: loaderData?.seoTitle ?? "SEO Services Philippines | Shinobi" },
       {
         name: "description",
-        content: toMetaDescription(loaderData?.intro ?? loaderData?.lede ?? "SEO services from Shinobi."),
+        content:
+          loaderData?.metaDescription ??
+          "SEO services from Shinobi in the Philippines.",
       },
     ],
   }),

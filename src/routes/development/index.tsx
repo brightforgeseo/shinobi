@@ -11,7 +11,7 @@ export const Route = createFileRoute("/development/")({
   loader: () => ({ faqs: hubFaqs }),
   head: () => ({
     meta: [
-      { title: "SEO-First Web Development Philippines | Shinobi" },
+      { title: "Web Design & Development Philippines | Shinobi" },
       {
         name: "description",
         content:
@@ -31,8 +31,8 @@ function Page() {
         chapter="00"
         jp="開"
         kicker="SEO-first web development"
-        title="VISUAL SITES."
-        red="VISIBLE CONTENT."
+        title="WEB DESIGN & DEVELOPMENT."
+        red="BUILT TO BE FOUND."
       >
         Creative sites can move, play and misbehave without hiding the work. We
         build portfolio, catalogue, release and campaign pages with performance,
