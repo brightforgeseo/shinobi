@@ -12,7 +12,7 @@ export function RuleList({
   items,
   dark = false,
 }: {
-  items: { name: string; text: string; n?: string }[];
+  items: { name: string; text: ReactNode; n?: string }[];
   dark?: boolean;
 }) {
   return (
@@ -50,7 +50,7 @@ export function RuleList({
 export function Spine({
   items,
 }: {
-  items: { name: string; text: string }[];
+  items: { name: string; text: ReactNode }[];
 }) {
   return (
     <ol className="relative border-l-[3px] border-manga-red pl-6">
