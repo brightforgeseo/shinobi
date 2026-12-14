@@ -287,12 +287,13 @@ export const noteAuthors: Record<string, { name: string; profileUrl?: string }> 
  * - established: the old footer said "Est. 2019". Shinobi's site launched in
  *   September 2026, so the footer line has been removed until you say what
  *   2019 refers to.
- * - email: hello@shinobi.studio is on a different domain from the site. Its
- *   website shows a block page. Confirm the inbox is read.
+ * - email: set to seo@brightforgeseo.com on Ben's instruction, 14 December
+ *   2026 (was hello@shinobi.studio). Form notifications should go to the same
+ *   address: set it in Netlify under Forms, Form notifications.
  */
 export const companyFacts = {
   experienceYears: 15,
   established: "",
-  email: "hello@shinobi.studio",
+  email: "seo@brightforgeseo.com",
   phone: "+63 969 620 6182",
 };
