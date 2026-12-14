@@ -8,8 +8,8 @@ export function SiteFooter() {
         <div className="md:col-span-4">
           <p className="font-display text-3xl">SHINOBI 忍</p>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-paper/70">
-            SEO and web development for games, film, music, design and culture-led
-            brands. A studio of{" "}
+            SEO and web development for game studios, film companies, musicians,
+            galleries and other creative businesses. A studio of{" "}
             <a
               href={site.parentUrl}
               className="text-manga-cyan underline underline-offset-4 hover:text-manga-red"
@@ -27,7 +27,7 @@ export function SiteFooter() {
             SEO SERVICES
           </p>
           <ul className="mt-3 space-y-2 text-sm">
-            {services.slice(0, 6).map((s) => (
+            {services.map((s) => (
               <li key={s.slug}>
                 <Link
                   to="/seo-services/$slug"
@@ -39,8 +39,16 @@ export function SiteFooter() {
               </li>
             ))}
             <li>
-              <Link to="/command-centre" className="hover:text-manga-red">
-                Command Centre
+              <Link to="/development" className="hover:text-manga-red">
+                Web Development
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/seo-services"
+                className="font-semibold text-manga-cyan hover:text-manga-red"
+              >
+                All SEO services
               </Link>
             </li>
           </ul>
@@ -50,25 +58,23 @@ export function SiteFooter() {
             INDUSTRIES
           </p>
           <ul className="mt-3 space-y-2 text-sm">
-            {industries
-              .filter((industry) => industry.group !== "Other proven sectors")
-              .map((i) => (
-                <li key={i.slug}>
-                  <Link
-                    to="/industries/$slug"
-                    params={{ slug: i.slug }}
-                    className="hover:text-manga-red"
-                  >
-                    {i.name}
-                  </Link>
-                </li>
-              ))}
+            {industries.map((i) => (
+              <li key={i.slug}>
+                <Link
+                  to="/industries/$slug"
+                  params={{ slug: i.slug }}
+                  className="hover:text-manga-red"
+                >
+                  {i.name}
+                </Link>
+              </li>
+            ))}
             <li>
               <Link
                 to="/industries"
                 className="font-semibold text-manga-cyan hover:text-manga-red"
               >
-                View every industry
+                All industries
               </Link>
             </li>
           </ul>
@@ -91,11 +97,6 @@ export function SiteFooter() {
             <li>
               <Link to="/about" className="hover:text-manga-red">
                 About
-              </Link>
-            </li>
-            <li>
-              <Link to="/development" className="hover:text-manga-red">
-                Development
               </Link>
             </li>
             <li>
@@ -123,9 +124,7 @@ export function SiteFooter() {
             A {site.parentName} studio
           </a>
           </p>
-          <p>
-            {site.serving} · Est. {site.established}
-          </p>
+          <p>{site.serving}</p>
         </div>
       </div>
     </footer>

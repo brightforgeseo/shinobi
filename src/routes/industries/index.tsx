@@ -9,11 +9,11 @@ export const Route = createFileRoute("/industries/")({
   component: Page,
   head: () => ({
     meta: [
-      { title: "Creative Industries We Serve | Shinobi SEO Philippines" },
+      { title: "SEO for Creative Industries: Games, Film, Music, Arts" },
       {
         name: "description",
         content:
-          "SEO for games, film, animation, music, arts, fashion, events, creative studios and media. Philippines-based, working worldwide.",
+          "Nine creative sectors, one page each: the search problems a game studio, film company, musician, podcast, gallery, event or fashion label has, and our fixes.",
       },
     ],
   }),
@@ -21,17 +21,13 @@ export const Route = createFileRoute("/industries/")({
 
 const groupNotes: Record<string, string> = {
   "Play & Interactive":
-    "Titles, platforms, tools and communities. Search architecture has to survive launch day, updates and the long tail of player discovery.",
+    "A game is searched for by its title long before and long after launch. The question is whose page answers.",
   "Screen & Sound":
-    "Reels, catalogues, credits, releases and bookings. Rich media stays expressive while the route to the work stays crawlable.",
+    "Work that is watched or heard leaves very little text behind. Search needs some, and it has to be accurate.",
   "Art & Culture":
-    "Practices, programmes, collections and designed products. Findability without replacing the language or point of view.",
+    "Sites built around images: a portfolio, a collection, a lookbook. The words that would let someone find them are usually missing.",
   "Live & Editorial":
-    "Events and publishing move quickly. Editions, archives, contributors and commercial routes need a structure that lasts.",
-  "Sport & Fandom":
-    "Communities, fixtures, programmes and products organised around the way fans and participants search.",
-  "Other proven sectors":
-    "Shinobi leads with the creative industries, but the parent-company method also carries into high-trust, local and service markets.",
+    "Dates pass and new episodes arrive every week. The site has to keep its old pages useful while the new ones go up.",
 };
 
 function Page() {
@@ -43,27 +39,29 @@ function Page() {
         chapter="09"
         jp="領域"
         kicker="Industries"
-        title="MADE TO BE SEEN."
-        red="BUILT TO BE FOUND."
+        title="SEO FOR"
+        red="CREATIVE INDUSTRIES."
+        slogan="MADE TO BE SEEN. BUILT TO BE FOUND."
       >
-        SEO for games, film, animation, music, art, fashion and culture-led
-        businesses. We keep the visual identity, then build the routes that help
-        players, audiences, commissioners, buyers and collaborators find it.
+        Nine sectors, from game studios to fashion labels. Each page below sets
+        out how that sector gets found, where its sites usually go wrong and
+        what we change.
       </PageHero>
 
       <section className="border-b-[3px] border-ink bg-ink text-paper">
         <div className="mx-auto grid max-w-7xl gap-8 px-5 py-12 sm:px-8 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="font-display text-xs tracking-[0.18em] text-manga-red">
-              CREATIVE FIELD GUIDE
+              WHY SECTOR BY SECTOR
             </p>
             <h2 className="mt-3 font-display text-3xl">The work has a life cycle.</h2>
           </div>
           <p className="max-w-3xl text-lg leading-relaxed text-paper/75 lg:col-span-8">
-            A game has a reveal, launch, patches and a community. A film has a reel,
-            credits, screenings and distribution. A festival has editions. A label
-            has a catalogue. We design search around those realities, not a generic
-            service-page template copied across industries.
+            A game has an announcement, a launch and years of patches. A film has
+            a reel, credits and a festival run. A festival comes round every
+            year, and a label has a back catalogue. What people search for
+            follows those rhythms, so the plan for one sector rarely suits
+            another.
           </p>
         </div>
       </section>
@@ -118,7 +116,7 @@ function Page() {
       <section className="bg-manga-red text-paper">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-5 py-14 sm:px-8 md:flex-row md:items-center">
           <p className="max-w-xl font-display text-3xl">
-            Your field missing? Send the work, audience and commercial goal.
+            Sector not listed? Send us the site and tell us who needs to find it.
           </p>
           <Link to="/contact" className={buttonVariants({ variant: "invert", size: "lg" })}>
             Request a review

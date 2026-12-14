@@ -2,19 +2,27 @@ import {
   createRootRoute,
   HeadContent,
   Outlet,
+  redirect,
   Scripts,
 } from "@tanstack/react-router";
+import { redirectFor } from "@/lib/redirects";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { Toaster } from "sonner";
 import { RouteSeo } from "@/components/RouteSeo";
 import appCss from "../styles.css?url";
 
-const APP_NAME = "Shinobi | Creative Industry SEO Philippines";
+const APP_NAME = "Shinobi | SEO for Games, Film, Music and the Arts";
 const OG_IMAGE = "https://shinobiseo.com/og.jpg";
 
 
 export const Route = createRootRoute({
+  // Removed URLs go to their replacement in one hop. The Netlify edge function
+  // and netlify.toml do the same from the same map; this covers every other host.
+  beforeLoad: ({ location }) => {
+    const target = redirectFor(location.pathname);
+    if (target) throw redirect({ href: `${target}${location.searchStr}`, statusCode: 301 });
+  },
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -24,7 +32,7 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "SEO and web development for games, film, music, design and culture-led brands. Philippines-based, working worldwide.",
+          "SEO and web development for game studios, film and video companies, musicians, podcasts, galleries and other creative businesses.",
       },
       { name: "apple-mobile-web-app-title", content: "Shinobi" },
       { name: "theme-color", content: "#fff6e8" },

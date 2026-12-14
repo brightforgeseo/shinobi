@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { buttonVariants } from "@/components/ui/button";
 import type { ServicePage } from "@/lib/service-pages";
 import { relatedServices, visibleServiceFaqs } from "@/lib/service-pages";
+import { Rich } from "@/components/content/Sections";
 
 type Page = ServicePage & {
   name: string;
@@ -56,7 +57,7 @@ function ServiceFaqs({ s }: { s: Page }) {
                 <span className="font-display text-base">{item.q}</span>
                 <span className="font-display text-manga-red group-open:rotate-45">+</span>
               </summary>
-              <p className="mt-3 max-w-prose text-sm leading-relaxed text-muted">{item.a}</p>
+              <p className="mt-3 max-w-prose text-sm leading-relaxed text-muted"><Rich text={item.a} /></p>
             </details>
           ))}
         </div>
@@ -72,7 +73,7 @@ function Crawl({ s }: { s: Page }) {
         <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
           <p className="font-mono text-xs tracking-[0.2em] text-manga-cyan">CRAWL / INDEX / RENDER</p>
           <h2 className="mt-3 max-w-2xl font-display text-3xl">{s.whyTitle}</h2>
-          <p className="mt-4 max-w-prose text-paper/75">{s.why}</p>
+          <p className="mt-4 max-w-prose text-paper/75"><Rich text={s.why} /></p>
         </div>
       </section>
       <ol>
@@ -81,7 +82,7 @@ function Crawl({ s }: { s: Page }) {
             <div className="mx-auto grid max-w-7xl items-start gap-4 px-5 py-7 font-mono sm:px-8 md:grid-cols-12">
               <p className="text-manga-cyan md:col-span-1">{String(i + 1).padStart(2, "0")}</p>
               <h3 className="font-display text-2xl md:col-span-4">{item.name}</h3>
-              <p className="font-sans text-sm text-muted md:col-span-7">{item.text}</p>
+              <p className="font-sans text-sm text-muted md:col-span-7"><Rich text={item.text} /></p>
             </div>
           </li>
         ))}
@@ -94,7 +95,7 @@ function Crawl({ s }: { s: Page }) {
               <li key={item.name} className="bg-paper p-5">
                 <p className="font-mono text-xs text-manga-cyan">{String(i + 1).padStart(2, "0")}</p>
                 <h3 className="mt-2 font-display text-xl">{item.name}</h3>
-                <p className="mt-2 text-sm text-muted">{item.text}</p>
+                <p className="mt-2 text-sm text-muted"><Rich text={item.text} /></p>
               </li>
             ))}
           </ol>
@@ -107,81 +108,12 @@ function Crawl({ s }: { s: Page }) {
             {s.who.map((item) => (
               <div key={item.name}>
                 <dt className="font-display text-lg">{item.name}</dt>
-                <dd className="mt-1 text-sm text-muted">{item.text}</dd>
+                <dd className="mt-1 text-sm text-muted"><Rich text={item.text} /></dd>
               </div>
             ))}
           </dl>
         </div>
       </section>
-    </>
-  );
-}
-
-function Anatomy({ s }: { s: Page }) {
-  return (
-    <>
-      <section className="border-b-[3px] border-ink">
-        <div className="mx-auto grid max-w-7xl lg:grid-cols-2">
-          <div className="border-b-[3px] border-ink px-5 py-14 sm:px-8 lg:border-b-0 lg:border-r-[3px]">
-            <p className="font-display text-xs text-manga-red">PAGE LAYERS</p>
-            <h2 className="mt-3 font-display text-3xl">{s.whyTitle}</h2>
-            <p className="mt-4 text-[1.05rem] leading-relaxed text-muted">{s.why}</p>
-          </div>
-          <ol>
-            {["Title tag", "H1", "Offer copy", "Proof", "CTA"].map((layer, i) => (
-              <li
-                key={layer}
-                className="border-b-[3px] border-ink px-5 py-4 last:border-b-0 sm:px-8"
-                style={{ paddingLeft: `${1.25 + i * 0.55}rem` }}
-              >
-                <span className="font-display text-xs text-manga-red">{String(i + 1).padStart(2, "0")}</span>
-                <span className="ml-3 font-display text-xl">{layer}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-      <section className="border-b-[3px] border-ink bg-paper-2/50">
-        <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
-          <h2 className="font-display text-3xl">{s.includedTitle}</h2>
-          <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-            {s.included.map((item, i) => (
-              <li
-                key={item.name}
-                className={i % 3 === 0 ? "manga-panel-red p-5 sm:col-span-2" : "manga-panel p-5"}
-              >
-                <h3 className="font-display text-xl">{item.name}</h3>
-                <p className="mt-2 text-sm text-muted">{item.text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-      <section className="border-b-[3px] border-ink">
-        <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
-          <h2 className="font-display text-3xl">{s.whoTitle}</h2>
-          <ul className="mt-8">
-            {s.who.map((item) => (
-              <li key={item.name} className="grid gap-2 border-l-[8px] border-manga-red py-4 pl-5 md:grid-cols-12">
-                <p className="font-display text-lg md:col-span-4">{item.name}</p>
-                <p className="text-sm text-muted md:col-span-8">{item.text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-      {s.avoid?.length ? (
-        <section className="border-b-[3px] border-ink">
-          <div className="mx-auto grid max-w-7xl gap-6 px-5 py-14 sm:px-8 md:grid-cols-2">
-            {s.avoid.map((item) => (
-              <p key={item.name} className="text-sm">
-                <span className="font-display text-manga-red">{item.name}. </span>
-                <span className="text-muted">{item.text}</span>
-              </p>
-            ))}
-          </div>
-        </section>
-      ) : null}
     </>
   );
 }
@@ -193,18 +125,18 @@ function Cluster({ s }: { s: Page }) {
       <section className="border-b-[3px] border-ink">
         <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
           <h2 className="max-w-2xl font-display text-3xl">{s.whyTitle}</h2>
-          <p className="mt-4 max-w-prose text-muted">{s.why}</p>
+          <p className="mt-4 max-w-prose text-muted"><Rich text={s.why} /></p>
           <div className="mt-10 flex flex-col items-stretch gap-4 lg:flex-row">
             <div className="manga-panel-red p-6 lg:w-2/5">
-              <p className="font-display text-xs text-manga-red">HUB PAGE</p>
+              <p className="font-display text-xs text-manga-red">{s.whoTitle}</p>
               <p className="mt-2 font-display text-3xl">{hub?.name}</p>
-              <p className="mt-3 text-sm text-muted">{hub?.text}</p>
+              <p className="mt-3 text-sm text-muted">{hub?.text ? <Rich text={hub.text} /> : null}</p>
             </div>
             <ul className="grid flex-1 gap-3">
               {s.who.slice(1).map((item) => (
                 <li key={item.name} className="manga-panel p-4">
                   <p className="font-display text-lg">{item.name}</p>
-                  <p className="mt-1 text-sm text-muted">{item.text}</p>
+                  <p className="mt-1 text-sm text-muted"><Rich text={item.text} /></p>
                 </li>
               ))}
             </ul>
@@ -220,7 +152,7 @@ function Cluster({ s }: { s: Page }) {
                 <span className="font-display text-manga-red">{String(i + 1).padStart(2, "0")}</span>
                 <div>
                   <h3 className="font-display text-xl">{item.name}</h3>
-                  <p className="mt-1 text-sm text-muted">{item.text}</p>
+                  <p className="mt-1 text-sm text-muted"><Rich text={item.text} /></p>
                 </div>
               </li>
             ))}
@@ -235,65 +167,10 @@ function Cluster({ s }: { s: Page }) {
               <li key={item.name} className="min-w-[12rem] flex-1 border-[3px] border-ink p-4 md:-ml-[3px]">
                 <p className="font-display text-xs text-manga-red">Ch. {String(i + 1).padStart(2, "0")}</p>
                 <h3 className="mt-2 font-display text-lg">{item.name}</h3>
-                <p className="mt-2 text-sm text-muted">{item.text}</p>
+                <p className="mt-2 text-sm text-muted"><Rich text={item.text} /></p>
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-    </>
-  );
-}
-
-function MapPack({ s }: { s: Page }) {
-  return (
-    <>
-      <section className="border-b-[3px] border-ink">
-        <div className="mx-auto grid max-w-7xl lg:grid-cols-12">
-          <div className="px-5 py-14 sm:px-8 lg:col-span-5">
-            <h2 className="font-display text-3xl">{s.whyTitle}</h2>
-            <p className="mt-4 text-muted">{s.why}</p>
-          </div>
-          <div className="border-t-[3px] border-ink lg:col-span-7 lg:border-t-0 lg:border-l-[3px]">
-            <div className="bg-manga-red px-5 py-3 font-display text-paper">Google Business Profile</div>
-            <ul className="grid sm:grid-cols-2">
-              {(s.extra ?? []).map((item) => (
-                <li key={item.name} className="border-b-[3px] border-ink p-5 sm:odd:border-r-[3px]">
-                  <p className="font-display text-lg">{item.name}</p>
-                  <p className="mt-2 text-sm text-muted">{item.text}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-      <section className="border-b-[3px] border-ink bg-paper-2/50">
-        <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
-          <h2 className="font-display text-3xl">{s.includedTitle}</h2>
-          <ul className="mt-8 space-y-3">
-            {s.included.map((item) => (
-              <li key={item.name} className="flex gap-3">
-                <span className="mt-1 inline-block size-3 shrink-0 bg-manga-red" />
-                <div>
-                  <p className="font-display text-lg">{item.name}</p>
-                  <p className="text-sm text-muted">{item.text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-      <section className="border-b-[3px] border-ink">
-        <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
-          <h2 className="font-display text-3xl">{s.whoTitle}</h2>
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
-            {s.who.map((item) => (
-              <article key={item.name} className="manga-panel-red p-5">
-                <h3 className="font-display text-xl">{item.name}</h3>
-                <p className="mt-2 text-sm text-muted">{item.text}</p>
-              </article>
-            ))}
-          </div>
         </div>
       </section>
     </>
@@ -306,7 +183,7 @@ function Findings({ s }: { s: Page }) {
       <section className="border-b-[3px] border-ink">
         <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
           <h2 className="max-w-2xl font-display text-3xl">{s.whyTitle}</h2>
-          <p className="mt-4 max-w-prose text-muted">{s.why}</p>
+          <p className="mt-4 max-w-prose text-muted"><Rich text={s.why} /></p>
           <ol className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
             {["Blocker", "Opportunity", "Quick win", "Noise"].map((label, i) => (
               <li
@@ -338,7 +215,7 @@ function Findings({ s }: { s: Page }) {
               {s.included.map((item) => (
                 <tr key={item.name} className="border-t-[2px] border-ink align-top">
                   <td className="px-4 py-4 font-semibold">{item.name}</td>
-                  <td className="px-4 py-4 text-muted">{item.text}</td>
+                  <td className="px-4 py-4 text-muted"><Rich text={item.text} /></td>
                 </tr>
               ))}
             </tbody>
@@ -352,7 +229,7 @@ function Findings({ s }: { s: Page }) {
             {s.who.map((item) => (
               <li key={item.name} className="grid gap-1 border-b-[2px] border-ink py-4 md:grid-cols-12">
                 <p className="font-display md:col-span-4">{item.name}</p>
-                <p className="text-sm text-muted md:col-span-8">{item.text}</p>
+                <p className="text-sm text-muted md:col-span-8"><Rich text={item.text} /></p>
               </li>
             ))}
           </ul>
@@ -366,140 +243,13 @@ function Findings({ s }: { s: Page }) {
               {s.extra.map((item) => (
                 <li key={item.name} className="border-[3px] border-paper/35 p-5">
                   <p className="font-display text-xl">{item.name}</p>
-                  <p className="mt-2 text-sm text-paper/70">{item.text}</p>
+                  <p className="mt-2 text-sm text-paper/70"><Rich text={item.text} /></p>
                 </li>
               ))}
             </ul>
           </div>
         </section>
       ) : null}
-    </>
-  );
-}
-
-function Grid({ s }: { s: Page }) {
-  return (
-    <>
-      <section className="border-b-[3px] border-ink">
-        <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
-          <h2 className="max-w-2xl font-display text-3xl">{s.whyTitle}</h2>
-          <p className="mt-4 max-w-prose text-muted">{s.why}</p>
-          <ul className="mt-8 grid gap-3 sm:grid-cols-3">
-            {s.pillars.map((p) => (
-              <li key={p.k} className="border-[3px] border-ink p-5">
-                <p className="font-display text-2xl">{p.k}</p>
-                <p className="mt-2 text-sm text-muted">{p.v}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-      <section className="border-b-[3px] border-ink bg-paper-2/40">
-        <div className="mx-auto max-w-7xl overflow-x-auto px-5 py-14 sm:px-8">
-          <h2 className="font-display text-3xl">{s.includedTitle}</h2>
-          <table className="mt-8 w-full min-w-[40rem] border-[3px] border-ink text-left text-sm">
-            <thead className="bg-paper-3 font-display">
-              <tr>
-                <th className="px-4 py-3">#</th>
-                <th className="px-4 py-3">Deliverable</th>
-                <th className="px-4 py-3">What it decides</th>
-              </tr>
-            </thead>
-            <tbody>
-              {s.included.map((item, i) => (
-                <tr key={item.name} className="border-t-[2px] border-ink align-top">
-                  <td className="px-4 py-3 font-mono text-manga-red">{String(i + 1).padStart(2, "0")}</td>
-                  <td className="px-4 py-3 font-semibold">{item.name}</td>
-                  <td className="px-4 py-3 text-muted">{item.text}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-      <section className="border-b-[3px] border-ink">
-        <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
-          <h2 className="font-display text-3xl">{s.whoTitle}</h2>
-          <div className="mt-8 grid gap-4 lg:grid-cols-2">
-            {s.who.map((item) => (
-              <article key={item.name} className="manga-panel-cyan p-5">
-                <h3 className="font-display text-xl">{item.name}</h3>
-                <p className="mt-2 text-sm text-muted">{item.text}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-      {s.avoid?.length ? (
-        <section className="border-b-[3px] border-ink">
-          <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
-            <ul className="grid gap-3 md:grid-cols-2">
-              {s.avoid.map((item) => (
-                <li key={item.name} className="text-sm">
-                  <span className="font-display text-manga-red">{item.name}. </span>
-                  {item.text}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      ) : null}
-    </>
-  );
-}
-
-function Risk({ s }: { s: Page }) {
-  return (
-    <>
-      {s.avoid?.length ? (
-        <section className="border-b-[3px] border-ink bg-manga-red text-paper">
-          <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
-            <h2 className="font-display text-3xl text-paper">{s.avoidTitle ?? "What we refuse"}</h2>
-            <ul className="mt-8 grid gap-4 md:grid-cols-2">
-              {s.avoid.map((item) => (
-                <li key={item.name} className="border-[3px] border-paper p-5">
-                  <p className="font-display text-xl">{item.name}</p>
-                  <p className="mt-2 text-sm text-paper/80">{item.text}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      ) : null}
-      <section className="border-b-[3px] border-ink">
-        <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
-          <h2 className="max-w-2xl font-display text-3xl">{s.whyTitle}</h2>
-          <p className="mt-4 max-w-prose text-muted">{s.why}</p>
-        </div>
-      </section>
-      <section className="border-b-[3px] border-ink">
-        <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
-          <h2 className="font-display text-3xl">{s.includedTitle}</h2>
-          <ol className="mt-8">
-            {s.included.map((item, i) => (
-              <li key={item.name} className="grid gap-2 border-b-[2px] border-ink py-5 md:grid-cols-12">
-                <p className="font-display text-manga-red md:col-span-1">{String(i + 1).padStart(2, "0")}</p>
-                <p className="font-display text-lg md:col-span-4">{item.name}</p>
-                <p className="text-sm text-muted md:col-span-7">{item.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-      <section className="border-b-[3px] border-ink bg-ink text-paper">
-        <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
-          <h2 className="font-display text-3xl text-paper">{s.processTitle}</h2>
-          <ol className="mt-8 grid gap-4 md:grid-cols-2">
-            {s.process.map((item, i) => (
-              <li key={item.name} className="border-[3px] border-paper/30 p-5">
-                <p className="font-display text-xs text-manga-red">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="mt-2 font-display text-xl">{item.name}</h3>
-                <p className="mt-2 text-sm text-paper/70">{item.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
     </>
   );
 }
@@ -510,7 +260,7 @@ function Answer({ s }: { s: Page }) {
       <section className="border-b-[3px] border-ink">
         <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
           <h2 className="max-w-2xl font-display text-3xl">{s.whyTitle}</h2>
-          <p className="mt-4 max-w-prose text-muted">{s.why}</p>
+          <p className="mt-4 max-w-prose text-muted"><Rich text={s.why} /></p>
         </div>
       </section>
       <section className="border-b-[3px] border-ink bg-paper-2/50">
@@ -521,7 +271,7 @@ function Answer({ s }: { s: Page }) {
               className={i % 2 ? "ml-8 border-[3px] border-ink bg-paper p-5" : "mr-8 border-[3px] border-ink bg-paper p-5"}
             >
               <p className="font-display text-lg">{item.q}</p>
-              <p className="mt-2 text-sm text-muted">{item.a}</p>
+              <p className="mt-2 text-sm text-muted"><Rich text={item.a} /></p>
             </figure>
           ))}
         </div>
@@ -533,7 +283,7 @@ function Answer({ s }: { s: Page }) {
             {s.included.map((item) => (
               <li key={item.name} className="manga-panel-cyan p-5">
                 <h3 className="font-display text-xl">{item.name}</h3>
-                <p className="mt-2 text-sm text-muted">{item.text}</p>
+                <p className="mt-2 text-sm text-muted"><Rich text={item.text} /></p>
               </li>
             ))}
           </ul>
@@ -547,7 +297,7 @@ function Answer({ s }: { s: Page }) {
               {s.extra.map((item) => (
                 <li key={item.name} className="grid gap-2 border-b-[2px] border-ink py-4 md:grid-cols-12">
                   <p className="font-display md:col-span-4">{item.name}</p>
-                  <p className="text-sm text-muted md:col-span-8">{item.text}</p>
+                  <p className="text-sm text-muted md:col-span-8"><Rich text={item.text} /></p>
                 </li>
               ))}
             </ul>
@@ -564,7 +314,7 @@ function Timeline({ s }: { s: Page }) {
       <section className="border-b-[3px] border-ink">
         <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
           <h2 className="max-w-2xl font-display text-3xl">{s.whyTitle}</h2>
-          <p className="mt-4 max-w-prose text-muted">{s.why}</p>
+          <p className="mt-4 max-w-prose text-muted"><Rich text={s.why} /></p>
         </div>
       </section>
       <section className="border-b-[3px] border-ink bg-ink text-paper">
@@ -575,7 +325,7 @@ function Timeline({ s }: { s: Page }) {
               <li key={item.name} className="grid gap-3 border-t border-paper/20 py-6 md:grid-cols-12">
                 <p className="font-display text-4xl text-manga-red md:col-span-2">{String(i + 1).padStart(2, "0")}</p>
                 <h3 className="font-display text-2xl md:col-span-4">{item.name}</h3>
-                <p className="text-sm text-paper/70 md:col-span-6">{item.text}</p>
+                <p className="text-sm text-paper/70 md:col-span-6"><Rich text={item.text} /></p>
               </li>
             ))}
           </ol>
@@ -588,7 +338,7 @@ function Timeline({ s }: { s: Page }) {
             {s.included.map((item) => (
               <li key={item.name} className="manga-panel p-5">
                 <h3 className="font-display text-xl">{item.name}</h3>
-                <p className="mt-2 text-sm text-muted">{item.text}</p>
+                <p className="mt-2 text-sm text-muted"><Rich text={item.text} /></p>
               </li>
             ))}
           </ul>
@@ -601,7 +351,7 @@ function Timeline({ s }: { s: Page }) {
             {s.who.map((item) => (
               <li key={item.name}>
                 <p className="font-display text-lg">{item.name}</p>
-                <p className="text-sm text-muted">{item.text}</p>
+                <p className="text-sm text-muted"><Rich text={item.text} /></p>
               </li>
             ))}
           </ul>
@@ -621,24 +371,24 @@ function Split({ s }: { s: Page }) {
           <div className="border-b-[3px] border-ink p-8 md:border-b-0 md:border-r-[3px]">
             <p className="font-display text-xs text-manga-red">CLIENT SEES</p>
             <h2 className="mt-3 font-display text-3xl">{client?.name}</h2>
-            <p className="mt-4 text-sm text-muted">{client?.text}</p>
+            <p className="mt-4 text-sm text-muted">{client?.text ? <Rich text={client.text} /> : null}</p>
           </div>
           <div className="bg-ink p-8 text-paper">
             <p className="font-display text-xs text-manga-cyan">YOU GET</p>
             <h2 className="mt-3 font-display text-3xl text-paper">{agency?.name}</h2>
-            <p className="mt-4 text-sm text-paper/70">{agency?.text}</p>
+            <p className="mt-4 text-sm text-paper/70">{agency?.text ? <Rich text={agency.text} /> : null}</p>
           </div>
         </div>
       </section>
       <section className="border-b-[3px] border-ink">
         <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
           <h2 className="max-w-2xl font-display text-3xl">{s.whyTitle}</h2>
-          <p className="mt-4 max-w-prose text-muted">{s.why}</p>
+          <p className="mt-4 max-w-prose text-muted"><Rich text={s.why} /></p>
           <ul className="mt-8 grid gap-4 md:grid-cols-2">
             {s.who.map((item) => (
               <li key={item.name} className="manga-panel p-5">
                 <p className="font-display text-lg">{item.name}</p>
-                <p className="mt-2 text-sm text-muted">{item.text}</p>
+                <p className="mt-2 text-sm text-muted"><Rich text={item.text} /></p>
               </li>
             ))}
           </ul>
@@ -651,7 +401,7 @@ function Split({ s }: { s: Page }) {
             {s.included.map((item) => (
               <li key={item.name} className="mb-5 break-inside-avoid">
                 <p className="font-display text-lg">{item.name}</p>
-                <p className="mt-1 text-sm text-muted">{item.text}</p>
+                <p className="mt-1 text-sm text-muted"><Rich text={item.text} /></p>
               </li>
             ))}
           </ul>
@@ -665,7 +415,7 @@ function Split({ s }: { s: Page }) {
               {s.avoid.map((item) => (
                 <li key={item.name} className="text-sm">
                   <span className="font-display text-manga-red">{item.name}. </span>
-                  {item.text}
+                  <Rich text={item.text} />
                 </li>
               ))}
             </ul>
@@ -678,12 +428,8 @@ function Split({ s }: { s: Page }) {
 
 const layouts = {
   crawl: Crawl,
-  anatomy: Anatomy,
   cluster: Cluster,
-  map: MapPack,
   findings: Findings,
-  grid: Grid,
-  risk: Risk,
   answer: Answer,
   timeline: Timeline,
   split: Split,

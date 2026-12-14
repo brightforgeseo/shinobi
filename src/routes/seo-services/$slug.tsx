@@ -14,12 +14,11 @@ export const Route = createFileRoute("/seo-services/$slug")({
   component: Page,
   head: ({ loaderData }) => ({
     meta: [
-      { title: loaderData?.seoTitle ?? "SEO Services Philippines | Shinobi" },
+      { title: loaderData?.seoTitle ?? "SEO Services | Shinobi" },
       {
         name: "description",
         content:
-          loaderData?.metaDescription ??
-          "SEO services from Shinobi in the Philippines.",
+          loaderData?.metaDescription ?? "",
       },
     ],
   }),
@@ -27,9 +26,6 @@ export const Route = createFileRoute("/seo-services/$slug")({
 
 function Page() {
   const s = Route.useLoaderData();
-  const creativeIndustries = industries.filter(
-    (industry) => industry.group !== "Other proven sectors",
-  );
 
   return (
     <SiteShell>
@@ -45,9 +41,9 @@ function Page() {
       <ServiceBody s={s} />
       <section className="border-b-[3px] border-ink bg-paper-2/45">
         <div className="mx-auto grid max-w-7xl gap-6 px-5 py-10 sm:px-8 lg:grid-cols-12">
-          <p className="font-display text-xl lg:col-span-4">Apply this to your field.</p>
+          <p className="font-display text-xl lg:col-span-4">How this applies in your sector</p>
           <ul className="flex flex-wrap gap-x-5 gap-y-2 lg:col-span-8">
-            {creativeIndustries.map((industry) => (
+            {industries.map((industry) => (
               <li key={industry.slug}>
                 <Link
                   to="/industries/$slug"

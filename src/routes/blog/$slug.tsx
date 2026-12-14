@@ -1,33 +1,26 @@
-import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Kicker } from "@/components/content/Editorial";
 import { PageHero } from "@/components/content/PageHero";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { buttonVariants } from "@/components/ui/button";
-import { getFieldNoteArticle } from "@/lib/blog-articles";
+import { getFieldNote } from "@/content/notes/index";
+import { noteAuthors } from "@/content/proof-and-people";
 import { BlogInline, parseArticle, type ArticleBlock } from "@/lib/blog-markdown";
-import { notes } from "@/lib/site-data";
-import { displayH1 } from "@/lib/blog-display";
-
-const blogAliases: Record<string, string> = {
-  "seo-for-game-studios-philippines": "a-game-studio-needs-more-than-a-trailer",
-  "game-studio": "a-game-studio-needs-more-than-a-trailer",
-  "seo-for-film-production-companies": "a-production-company-the-brief-can-find",
-  "film-production-company": "a-production-company-the-brief-can-find",
-  "seo-for-fashion-brands-philippines": "a-fashion-brand-that-outlives-the-drop",
-  "fashion-brand": "a-fashion-brand-that-outlives-the-drop",
-  "seo-for-creative-agencies-philippines": "a-creative-agency-after-the-referral",
-  "creative-agency": "a-creative-agency-after-the-referral",
-};
+import { longDate } from "@/lib/dates";
+import { noteList } from "@/lib/note-list";
 
 export const Route = createFileRoute("/blog/$slug")({
-  beforeLoad: ({ params, location }) => {
-    const dest = blogAliases[params.slug];
-    if (dest) throw redirect({ href: `/blog/${dest}${location.searchStr}`, statusCode: 301 });
-  },
   loader: ({ params }) => {
-    const record = getFieldNoteArticle(params.slug);
+    const record = getFieldNote(params.slug);
     if (!record) throw notFound();
-    return { record, article: parseArticle(record.markdown) };
+    const { markdown, ...note } = record;
+    const author = noteAuthors[record.slug];
+    return {
+      note,
+      author,
+      article: parseArticle(markdown),
+      articleMeta: { published: record.published, updated: record.updated, author },
+    };
   },
   component: FieldNotePage,
   head: ({ loaderData }) => ({
@@ -58,14 +51,38 @@ function Blocks({ blocks, introduction = false }: { blocks: ArticleBlock[]; intr
 }
 
 function FieldNotePage() {
-  const { record, article } = Route.useLoaderData();
-  const related = notes.filter((entry) => entry.slug !== record.slug).slice(0, 3);
+  const { note, author, article } = Route.useLoaderData();
+  const related = noteList.filter((entry) => note.related.includes(entry.slug));
   return (
     <SiteShell>
-      <PageHero chapter="11" jp="手記" kicker={record.readingTime} title={displayH1(record.slug, article.title)} />
-      <article data-engine-job={record.engineJob} data-article-sha256={record.sha256}>
+      <PageHero chapter="11" jp="手記" kicker="Field note" title={article.title} />
+      <article>
         <section className="border-b-[3px] border-ink">
           <div className="mx-auto max-w-3xl space-y-5 px-5 py-12 sm:px-8">
+            <p className="text-[0.75rem] uppercase tracking-[0.14em] text-muted">
+              {author ? (
+                <>
+                  By{" "}
+                  {author.profileUrl ? (
+                    <a href={author.profileUrl} className="underline underline-offset-4">
+                      {author.name}
+                    </a>
+                  ) : (
+                    author.name
+                  )}
+                  {" · "}
+                </>
+              ) : null}
+              Published <time dateTime={note.published}>{longDate(note.published)}</time>
+              {note.updated !== note.published ? (
+                <>
+                  {" · Updated "}
+                  <time dateTime={note.updated}>{longDate(note.updated)}</time>
+                </>
+              ) : null}
+              {" · "}
+              {note.readingTime}
+            </p>
             <Blocks blocks={article.introduction} introduction />
           </div>
         </section>
@@ -82,22 +99,38 @@ function FieldNotePage() {
         ))}
       </article>
       <section className="border-b-[3px] border-ink">
-        <div className="mx-auto max-w-5xl px-5 py-12 sm:px-8">
-          <Kicker>Keep reading</Kicker>
-          <ul className="mt-5 grid gap-4 md:grid-cols-3">
-            {related.map((entry) => (
-              <li key={entry.slug}>
-                <Link to="/blog/$slug" params={{ slug: entry.slug }} className="manga-panel block h-full p-5 hover:bg-paper-2">
-                  <h2 className="mt-2 font-display text-lg">{displayH1(entry.slug, entry.title)}</h2>
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <div className="mx-auto grid max-w-5xl gap-10 px-5 py-12 sm:px-8 lg:grid-cols-12">
+          {note.seeAlso.length > 0 ? (
+            <div className="lg:col-span-4">
+              <Kicker>Where this applies</Kicker>
+              <ul className="mt-5 space-y-3">
+                {note.seeAlso.map((link) => (
+                  <li key={link.href}>
+                    <a href={link.href} className="text-sm underline decoration-ink/30 underline-offset-4 hover:text-manga-red">
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+          <div className="lg:col-span-8">
+            <Kicker>Keep reading</Kicker>
+            <ul className="mt-5 grid gap-4 md:grid-cols-2">
+              {related.map((entry) => (
+                <li key={entry.slug}>
+                  <Link to="/blog/$slug" params={{ slug: entry.slug }} className="manga-panel block h-full p-5 hover:bg-paper-2">
+                    <span className="font-display text-lg">{entry.title}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
       <section className="bg-manga-red text-paper">
         <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-6 px-5 py-12 sm:px-8 md:flex-row md:items-center">
-          <p className="max-w-lg font-display text-3xl">Want this applied to your title, portfolio, catalogue or platform?</p>
+          <p className="max-w-lg font-display text-3xl">Seeing this on your own site? Send us the address.</p>
           <Link to="/contact" className={buttonVariants({ variant: "invert", size: "lg" })}>Request an SEO review</Link>
         </div>
       </section>

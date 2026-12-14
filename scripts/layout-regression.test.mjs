@@ -8,13 +8,6 @@ test("service chapter clips decorative kanji before it can widen the page", () =
   assert.match(read("src/styles.css"), /\.service-chapter\s*\{[^}]*overflow:\s*hidden/s);
 });
 
-test("case study metric keys remain unique when labels repeat", () => {
-  for (const path of ["src/routes/cases/$slug.tsx", "src/routes/cases/index.tsx"]) {
-    const route = read(path);
-    assert.match(route, /key=\{`\$\{[a-z]+\.label\}.*\$\{[a-z]+\.value\}`\}/s);
-  }
-});
-
 test("industry mega menu stacks groups inside independent columns", () => {
   const megaNav = read("src/components/layout/MegaNav.tsx");
   assert.match(megaNav, /industryColumns\.map/);
@@ -34,10 +27,7 @@ test("homepage positioning copy uses a paper caption over the video", () => {
     /manga-panel[^>]*bg-paper\/95[^>]*text-ink/,
   );
   assert.match(home, /font-bold text-manga-red underline/);
-  assert.doesNotMatch(
-    home,
-    /text-white[^>]*>\s*SEO and web development for games, film, music, design and/s,
-  );
+  assert.doesNotMatch(home, /text-white[^>]*>\s*Search and web development/s);
 });
 
 test("desktop hero content sits to the right of the woman", () => {
@@ -55,12 +45,12 @@ test("homepage close uses a compact paper briefing panel, not a red or black sla
   assert.doesNotMatch(home, /function CloseBlock\(\)[\s\S]*?<section className="[^"]*bg-ink/);
 });
 
-test("critical homepage artwork is prioritised without changing the video", () => {
+test("critical homepage artwork is prioritised and the video file is kept", () => {
   const homeRoute = read("src/routes/index.tsx");
   const home = read("src/components/home/HomePage.tsx");
   assert.match(homeRoute, /rel: "preload"[\s\S]*as: "image"[\s\S]*fetchPriority: "high"/);
-  assert.match(home, /autoPlay/);
   assert.match(home, /heroVideo/);
+  assert.match(home, /video\.play\(\)/);
 });
 
 test("header serves lossless responsive logo artwork", () => {

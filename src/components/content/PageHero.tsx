@@ -7,6 +7,7 @@ export function PageHero({
   kicker,
   title,
   red,
+  slogan,
   children,
 }: {
   chapter: string;
@@ -14,6 +15,8 @@ export function PageHero({
   kicker?: string;
   title: ReactNode;
   red?: string;
+  /** Display line under the heading. Kept out of the H1 so the heading states the topic. */
+  slogan?: string;
   children?: ReactNode;
 }) {
   return (
@@ -33,6 +36,11 @@ export function PageHero({
           {title}
           {red ? <span className="block text-manga-red">{red}</span> : null}
         </h1>
+        {slogan ? (
+          <p className="mt-4 font-display text-sm tracking-[0.14em] text-manga-red sm:text-base">
+            {slogan}
+          </p>
+        ) : null}
         {children ? (
           <div className="mt-5 max-w-2xl text-lg text-muted">{children}</div>
         ) : null}

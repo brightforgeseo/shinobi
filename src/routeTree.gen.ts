@@ -11,19 +11,14 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
-import { Route as CommandCentreRouteImport } from './routes/command-centre'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as StudioRouteImport } from './routes/studio'
-import { Route as WorkRouteImport } from './routes/work'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as CasesIndexRouteImport } from './routes/cases/index'
-import { Route as CasesSlugRouteImport } from './routes/cases/$slug'
 import { Route as DevelopmentIndexRouteImport } from './routes/development/index'
-import { Route as DevelopmentSlugRouteImport } from './routes/development/$slug'
 import { Route as IndustriesIndexRouteImport } from './routes/industries/index'
 import { Route as IndustriesSlugRouteImport } from './routes/industries/$slug'
 import { Route as SeoServicesIndexRouteImport } from './routes/seo-services/index'
@@ -38,11 +33,6 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CommandCentreRoute = CommandCentreRouteImport.update({
-  id: '/command-centre',
-  path: '/command-centre',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -65,16 +55,6 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
-const StudioRoute = StudioRouteImport.update({
-  id: '/studio',
-  path: '/studio',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WorkRoute = WorkRouteImport.update({
-  id: '/work',
-  path: '/work',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/blog/',
   path: '/blog/',
@@ -90,19 +70,9 @@ const CasesIndexRoute = CasesIndexRouteImport.update({
   path: '/cases/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CasesSlugRoute = CasesSlugRouteImport.update({
-  id: '/cases/$slug',
-  path: '/cases/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const DevelopmentIndexRoute = DevelopmentIndexRouteImport.update({
   id: '/development/',
   path: '/development/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DevelopmentSlugRoute = DevelopmentSlugRouteImport.update({
-  id: '/development/$slug',
-  path: '/development/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndustriesIndexRoute = IndustriesIndexRouteImport.update({
@@ -134,16 +104,11 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/command-centre': typeof CommandCentreRoute
   '/contact': typeof ContactRoute
   '/login': typeof LoginRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/studio': typeof StudioRoute
-  '/work': typeof WorkRoute
   '/blog/$slug': typeof BlogSlugRoute
-  '/cases/$slug': typeof CasesSlugRoute
-  '/development/$slug': typeof DevelopmentSlugRoute
   '/industries/$slug': typeof IndustriesSlugRoute
   '/seo-services/$slug': typeof SeoServicesSlugRoute
   '/blog/': typeof BlogIndexRoute
@@ -156,16 +121,11 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/command-centre': typeof CommandCentreRoute
   '/contact': typeof ContactRoute
   '/login': typeof LoginRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/studio': typeof StudioRoute
-  '/work': typeof WorkRoute
   '/blog/$slug': typeof BlogSlugRoute
-  '/cases/$slug': typeof CasesSlugRoute
-  '/development/$slug': typeof DevelopmentSlugRoute
   '/industries/$slug': typeof IndustriesSlugRoute
   '/seo-services/$slug': typeof SeoServicesSlugRoute
   '/blog': typeof BlogIndexRoute
@@ -179,16 +139,11 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/command-centre': typeof CommandCentreRoute
   '/contact': typeof ContactRoute
   '/login': typeof LoginRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/studio': typeof StudioRoute
-  '/work': typeof WorkRoute
   '/blog/$slug': typeof BlogSlugRoute
-  '/cases/$slug': typeof CasesSlugRoute
-  '/development/$slug': typeof DevelopmentSlugRoute
   '/industries/$slug': typeof IndustriesSlugRoute
   '/seo-services/$slug': typeof SeoServicesSlugRoute
   '/blog/': typeof BlogIndexRoute
@@ -203,16 +158,11 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
-    | '/command-centre'
     | '/contact'
     | '/login'
     | '/robots.txt'
     | '/sitemap.xml'
-    | '/studio'
-    | '/work'
     | '/blog/$slug'
-    | '/cases/$slug'
-    | '/development/$slug'
     | '/industries/$slug'
     | '/seo-services/$slug'
     | '/blog/'
@@ -225,16 +175,11 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
-    | '/command-centre'
     | '/contact'
     | '/login'
     | '/robots.txt'
     | '/sitemap.xml'
-    | '/studio'
-    | '/work'
     | '/blog/$slug'
-    | '/cases/$slug'
-    | '/development/$slug'
     | '/industries/$slug'
     | '/seo-services/$slug'
     | '/blog'
@@ -247,16 +192,11 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
-    | '/command-centre'
     | '/contact'
     | '/login'
     | '/robots.txt'
     | '/sitemap.xml'
-    | '/studio'
-    | '/work'
     | '/blog/$slug'
-    | '/cases/$slug'
-    | '/development/$slug'
     | '/industries/$slug'
     | '/seo-services/$slug'
     | '/blog/'
@@ -270,16 +210,11 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
-  CommandCentreRoute: typeof CommandCentreRoute
   ContactRoute: typeof ContactRoute
   LoginRoute: typeof LoginRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
-  StudioRoute: typeof StudioRoute
-  WorkRoute: typeof WorkRoute
   BlogSlugRoute: typeof BlogSlugRoute
-  CasesSlugRoute: typeof CasesSlugRoute
-  DevelopmentSlugRoute: typeof DevelopmentSlugRoute
   IndustriesSlugRoute: typeof IndustriesSlugRoute
   SeoServicesSlugRoute: typeof SeoServicesSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
@@ -304,13 +239,6 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/command-centre': {
-      id: '/command-centre'
-      path: '/command-centre'
-      fullPath: '/command-centre'
-      preLoaderRoute: typeof CommandCentreRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -341,20 +269,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/studio': {
-      id: '/studio'
-      path: '/studio'
-      fullPath: '/studio'
-      preLoaderRoute: typeof StudioRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/work': {
-      id: '/work'
-      path: '/work'
-      fullPath: '/work'
-      preLoaderRoute: typeof WorkRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/blog/': {
       id: '/blog/'
       path: '/blog'
@@ -376,25 +290,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CasesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/cases/$slug': {
-      id: '/cases/$slug'
-      path: '/cases/$slug'
-      fullPath: '/cases/$slug'
-      preLoaderRoute: typeof CasesSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/development/': {
       id: '/development/'
       path: '/development'
       fullPath: '/development/'
       preLoaderRoute: typeof DevelopmentIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/development/$slug': {
-      id: '/development/$slug'
-      path: '/development/$slug'
-      fullPath: '/development/$slug'
-      preLoaderRoute: typeof DevelopmentSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/industries/': {
@@ -438,16 +338,11 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
-  CommandCentreRoute: CommandCentreRoute,
   ContactRoute: ContactRoute,
   LoginRoute: LoginRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
-  StudioRoute: StudioRoute,
-  WorkRoute: WorkRoute,
   BlogSlugRoute: BlogSlugRoute,
-  CasesSlugRoute: CasesSlugRoute,
-  DevelopmentSlugRoute: DevelopmentSlugRoute,
   IndustriesSlugRoute: IndustriesSlugRoute,
   SeoServicesSlugRoute: SeoServicesSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
