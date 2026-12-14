@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { Chapter } from "@/components/content/Chapter";
 
@@ -6,16 +7,18 @@ import { buttonVariants } from "@/components/ui/button";
 import { media } from "@/lib/media";
 import heroVideo from "@/assets/video/hero.mp4";
 import {
-  cases,
-  clients,
-  commandLayers,
-  croPoints,
+  clientStrip,
+  creativeCases,
+  parentCases,
+  people,
+  testimonials,
+} from "@/content/proof-and-people";
+import { noteList } from "@/lib/note-list";
+import {
   faqs,
   first90,
   industries,
   nextSteps,
-  people,
-  quotes,
   services,
   site,
   whoWeHelp,
@@ -26,20 +29,13 @@ function SpeechBubble({
   text,
   author,
   role,
-  side = "left",
 }: {
   text: string;
   author: string;
   role: string;
-  side?: "left" | "right";
 }) {
   return (
-    <figure
-      className={cn(
-        "relative max-w-xl border-[3px] border-ink bg-paper px-5 py-4",
-        side === "right" && "ml-auto",
-      )}
-    >
+    <figure className="relative max-w-xl border-[3px] border-ink bg-paper px-5 py-4">
       <p className="text-[1.05rem] leading-relaxed">“{text}”</p>
       <figcaption className="mt-3 text-sm">
         <span className="font-semibold">{author}</span>
@@ -49,23 +45,52 @@ function SpeechBubble({
   );
 }
 
+/**
+ * The poster image is the first paint. The 2.2 MB video is not in the HTML and
+ * is not requested until the page has finished loading, and not at all for
+ * visitors who ask for less data or less motion.
+ */
+function HeroVideo() {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (connection?.saveData) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let idle = 0;
+    const start = () => {
+      idle = window.setTimeout(() => {
+        video.src = heroVideo;
+        video.play().catch(() => {});
+      }, 400);
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => {
+      window.removeEventListener("load", start);
+      window.clearTimeout(idle);
+    };
+  }, []);
+  return (
+    <video
+      ref={ref}
+      className="absolute inset-0 h-full w-full bg-ink object-cover object-[32%_16%] sm:object-[40%_14%] lg:object-[45%_12%]"
+      poster={media.heroPoster}
+      muted
+      loop
+      playsInline
+      preload="none"
+      aria-hidden
+    />
+  );
+}
+
 function Hero() {
   return (
     <section className="relative overflow-hidden border-b-[3px] border-ink">
       <div className="relative grid h-[calc(100svh-8.25rem-3px)] min-h-min max-h-[52rem] w-full">
-        <video
-          className="absolute inset-0 h-full w-full bg-ink object-cover object-[32%_16%] sm:object-[40%_14%] lg:object-[45%_12%]"
-          poster={media.heroPoster}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          aria-hidden
-        >
-          <source src={heroVideo} type="video/mp4" />
-          <source src="/video/hero.mp4" type="video/mp4" />
-        </video>
+        <HeroVideo />
         <div className="absolute inset-0 bg-gradient-to-t from-paper via-paper/55 to-paper/10 sm:bg-none" />
         <div className="absolute inset-0 hidden bg-gradient-to-r from-paper/70 via-paper/20 to-transparent sm:block lg:bg-gradient-to-l" />
         <div className="absolute inset-x-0 bottom-0 hidden h-32 bg-gradient-to-t from-paper/35 to-transparent sm:block" />
@@ -76,23 +101,23 @@ function Hero() {
           <div className="mx-auto max-w-7xl px-4 pb-[max(1.75rem,env(safe-area-inset-bottom))] sm:px-8 sm:pb-12 lg:pb-16">
             <div className="max-w-xl lg:ml-auto">
               <p className="font-display text-[0.62rem] tracking-[0.14em] text-manga-red sm:text-xs sm:tracking-[0.22em]">
-                <span className="sm:hidden">第01話 · PHILIPPINES SEO</span>
+                <span className="sm:hidden">第01話 · CREATIVE SEO</span>
                 <span className="hidden sm:inline">
-                  第01話 · PHILIPPINES SEO · {site.serving}
+                  第01話 · CREATIVE SEO · {site.serving}
                 </span>
               </p>
               <h1 className="mt-3 font-display text-[1.7rem] leading-[1.12] sm:mt-4 sm:text-4xl lg:text-[2.85rem]">
                 <span className="block text-[0.52em] tracking-[0.08em] text-paper/80">
-                  SEO AGENCY PHILIPPINES
+                  SHINOBI SEO
                 </span>
-                THE PHONE HAS
-                <span className="block text-manga-red">TO RING.</span>
-                NOT JUST THE REPORT.
+                SEO FOR GAMES, FILM,
+                <span className="block text-manga-red">MUSIC AND THE ARTS.</span>
               </h1>
               <p className="manga-panel mt-3 max-w-md bg-paper/95 px-3 py-2 text-sm font-bold leading-relaxed text-ink sm:mt-5 sm:text-[1.05rem] sm:leading-[1.65]">
-                SEO and web development for games, film, music, design and
-                culture-led brands. Built in the Philippines for creative brands and businesses competing worldwide.
-                Shinobi is a studio of{" "}
+                Search and web development for studios, labels, galleries and
+                other creative businesses whose best work sits where a search
+                engine cannot read it. Based in Quezon City, working with
+                clients overseas. Shinobi is a studio of{" "}
                 <a
                   href={site.parentUrl}
                   className="font-bold text-manga-red underline underline-offset-4 hover:text-ink"
@@ -112,20 +137,20 @@ function Hero() {
                   Request an SEO review
                 </Link>
                 <Link
-                  to="/cases"
+                  to="/industries"
                   className={cn(
                     buttonVariants({ variant: "outline", size: "lg" }),
                     "w-full sm:w-auto",
                   )}
                 >
-                  View case studies
+                  Find your sector
                 </Link>
               </div>
               <div className="mt-5 grid max-w-md grid-cols-3 gap-2 sm:mt-10 sm:gap-3">
                 {[
-                  { k: "Experience", v: `${site.experience} yrs` },
-                  { k: "Parent cases", v: String(cases.length) },
-                  { k: "Focus", v: "Creative" },
+                  { k: "Lead's SEO experience", v: `${site.experience} yrs` },
+                  { k: "Parent-company cases", v: String(parentCases.length) },
+                  { k: "Creative sectors", v: String(industries.length) },
                 ].map((s) => (
                   <div
                     key={s.k}
@@ -153,10 +178,10 @@ function ClientStrip() {
     <section className="border-b-[3px] border-ink bg-ink text-paper">
       <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:gap-8 sm:px-8">
         <p className="shrink-0 font-display text-xs tracking-[0.18em] text-manga-red">
-          IN THE FIELD
+          BRIGHT FORGE SEO CLIENTS
         </p>
         <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-paper/80">
-          {clients.map((c) => (
+          {clientStrip.map((c) => (
             <li key={c}>{c}</li>
           ))}
         </ul>
@@ -165,21 +190,52 @@ function ClientStrip() {
   );
 }
 
+function WhoBlock() {
+  return (
+    <section className="border-b-[3px] border-ink">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <Chapter n="02" jp="誰">
+            Who this is for
+          </Chapter>
+          <h2 className="mt-4 font-display text-3xl sm:text-4xl">
+            Each creative sector loses search
+            <span className="text-manga-red"> in its own way.</span>
+          </h2>
+          <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
+            A game, a reel, an album and an exhibition are found through
+            different searches and lost to different competitors. These are the
+            problems we are asked about most.
+          </p>
+        </div>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+          {whoWeHelp.map((w) => (
+            <li key={w.name}>
+              <a href={w.href} className="manga-panel block h-full p-5 hover:bg-paper-2">
+                <h3 className="font-display text-xl">{w.name}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{w.text}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 function ServicesBlock() {
-  const core = services.filter((s) => s.group === "core");
-  const strategy = services.filter((s) => s.group === "strategy").slice(0, 4);
   return (
     <section className="border-b-[3px] border-ink">
       <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
-        <Chapter n="02" jp="術">
+        <Chapter n="03" jp="術">
           SEO services
         </Chapter>
         <h2 className="mt-4 font-display text-3xl sm:text-5xl">
-          Core SEO.
-          <span className="text-manga-red"> Then the growth layer.</span>
+          Six services.
+          <span className="text-manga-red"> All for creative sites.</span>
         </h2>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {core.map((s, i) => (
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {services.map((s, i) => (
             <li key={s.slug}>
               <Link
                 to="/seo-services/$slug"
@@ -191,8 +247,8 @@ function ServicesBlock() {
               >
                 <p className="font-display text-xs text-manga-red">{s.index}</p>
                 <div>
-                  <p className="font-display text-xl">{s.mangaName}</p>
-                  <p className="mt-1 text-sm">{s.name}</p>
+                  <p className="font-display text-xl">{s.name}</p>
+                  <p className="mt-1 text-xs uppercase tracking-wider text-faint">{s.mangaName}</p>
                   <p className="mt-3 text-sm leading-relaxed text-muted">{s.lede}</p>
                 </div>
                 <p className="mt-4 font-display text-xs text-manga-red">Open →</p>
@@ -200,57 +256,14 @@ function ServicesBlock() {
             </li>
           ))}
         </ul>
-        <ol className="mt-6 divide-y-[2px] divide-ink border-y-[2px] border-ink">
-          {strategy.map((s) => (
-            <li key={s.slug}>
-              <Link
-                to="/seo-services/$slug"
-                params={{ slug: s.slug }}
-                className="flex flex-col gap-2 py-5 hover:text-manga-red md:flex-row md:items-start md:gap-10"
-              >
-                <div className="md:w-64 md:shrink-0">
-                  <p className="font-display text-xs text-manga-red">{s.index}</p>
-                  <p className="mt-1 font-sans text-[1.05rem] font-semibold leading-snug tracking-tight">
-                    {s.name}
-                  </p>
-                </div>
-                <span className="min-w-0 flex-1 text-sm text-muted">{s.lede}</span>
-              </Link>
-            </li>
-          ))}
-        </ol>
-        <Link
-          to="/seo-services"
-          className={cn(buttonVariants({ variant: "outline" }), "mt-8")}
-        >
-          All SEO services
-        </Link>
-      </div>
-    </section>
-  );
-}
-
-function WhoBlock() {
-  return (
-    <section className="border-b-[3px] border-ink">
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <Chapter n="03" jp="誰">
-            Who this is for
-          </Chapter>
-          <h2 className="mt-4 font-display text-3xl sm:text-4xl">
-            Built for people who make
-            <span className="text-manga-red"> things worth finding.</span>
-          </h2>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link to="/seo-services" className={buttonVariants({ variant: "outline" })}>
+            All SEO services
+          </Link>
+          <Link to="/development" className={buttonVariants({ variant: "outline" })}>
+            Web development
+          </Link>
         </div>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
-          {whoWeHelp.map((w) => (
-            <li key={w.name} className="manga-panel p-5">
-              <h3 className="font-display text-xl">{w.name}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{w.text}</p>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );
@@ -261,11 +274,11 @@ function First90() {
     <section className="border-b-[3px] border-ink bg-ink text-paper">
       <div className="mx-auto grid max-w-7xl items-start gap-8 px-5 py-14 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <Chapter n="05" jp="九十">
+          <Chapter n="04" jp="九十">
             First 90 days
           </Chapter>
           <h2 className="mt-4 font-display text-3xl sm:text-4xl">
-            Diagnosis. Foundations. Building. Proof.
+            What the first three months look like.
           </h2>
           <div className="manga-panel mt-6 overflow-hidden">
             <FrameImg
@@ -294,105 +307,49 @@ function First90() {
   );
 }
 
-function CommandBlock() {
-  return (
-    <section className="border-b-[3px] border-ink">
-      <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
-        <Chapter n="06" jp="指令">
-          Command Centre
-        </Chapter>
-        <h2 className="mt-4 max-w-3xl font-display text-3xl sm:text-5xl">
-          Evidence-led operations.
-          <span className="text-manga-red"> Not another dashboard.</span>
-        </h2>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {commandLayers.map((c, i) => (
-            <li
-              key={c.name}
-              className={cn(
-                "p-5",
-                i % 3 === 1 ? "manga-panel-red" : "manga-panel",
-              )}
-            >
-              <p className="font-display text-xs text-manga-red">
-                {String(i + 1).padStart(2, "0")}
-              </p>
-              <h3 className="mt-2 font-display text-xl">{c.name}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{c.text}</p>
-            </li>
-          ))}
-        </ul>
-        <Link
-          to="/command-centre"
-          className={cn(buttonVariants({ variant: "outline" }), "mt-8")}
-        >
-          Open the centre
-        </Link>
-      </div>
-    </section>
-  );
-}
-
 function CasesBlock() {
-  const [lead, ...rest] = cases;
+  const shown = parentCases.slice(0, 3);
+  const images = [media.caseKite, media.caseHelio, media.caseNorthline];
   return (
     <section className="border-b-[3px] border-ink">
       <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
-        <Chapter n="07" jp="伝説">
+        <Chapter n="05" jp="伝説">
           Case studies
         </Chapter>
         <h2 className="mt-4 font-display text-3xl sm:text-5xl">
-          Proof that moves
-          <span className="text-manga-red"> more than rankings.</span>
+          What we can show you
+          <span className="text-manga-red"> so far.</span>
         </h2>
-        <p className="mt-3 max-w-2xl text-sm text-muted">
-          These numbers come from{" "}
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
+          {creativeCases.length === 0
+            ? "We have not published a case from games, film, music or the arts yet, and we will not pass off another sector's result as one. "
+            : ""}
+          The results below are from clients of{" "}
           <a
             href={site.parentUrl}
             className="underline underline-offset-4 hover:text-manga-red"
           >
             {site.parentName}
           </a>
-          , our parent company. Same dojo. Same evidence bar.
+          , our parent company. Same team, same methods.
         </p>
-        <div className="mt-8 grid gap-5 lg:grid-cols-12">
-          <Link
-            to="/cases/$slug"
-            params={{ slug: lead.slug }}
-            className="manga-panel group overflow-hidden lg:col-span-7"
-          >
-            <FrameImg src={lead.image} alt="" className="aspect-[16/10] w-full" />
-            <div className="border-t-[3px] border-ink p-5">
-              <p className="text-[0.7rem] uppercase tracking-wider text-muted">
-                {lead.sector} · {lead.year} · Parent company
-              </p>
-              <h3 className="mt-1 font-display text-2xl group-hover:text-manga-red">
-                {lead.client}
-              </h3>
-              <p className="mt-2 text-sm text-muted">{lead.headline}</p>
-              <p className="mt-4 font-display text-3xl text-manga-red">{lead.result}</p>
-              <p className="text-xs text-muted">{lead.resultLabel}</p>
-            </div>
-          </Link>
-          <div className="flex flex-col gap-5 lg:col-span-5">
-            {rest.slice(0, 2).map((c) => (
-              <Link
-                key={c.slug}
-                to="/cases/$slug"
-                params={{ slug: c.slug }}
-                className="manga-panel group flex min-h-0 flex-1 flex-col overflow-hidden"
-              >
-                <FrameImg src={c.image} alt="" className="aspect-[16/7] w-full" />
-                <div className="border-t-[3px] border-ink p-4">
-                  <h3 className="font-display text-xl group-hover:text-manga-red">
-                    {c.client}
-                  </h3>
-                  <p className="mt-1 font-display text-2xl text-manga-red">{c.result}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
+        <ul className="mt-8 grid gap-5 md:grid-cols-3">
+          {shown.map((c, i) => (
+            <li key={c.id} className="manga-panel overflow-hidden">
+              <FrameImg src={images[i % images.length]} alt="" className="aspect-[16/9] w-full" />
+              <div className="border-t-[3px] border-ink p-5">
+                <p className="text-[0.7rem] uppercase tracking-wider text-muted">
+                  {c.sector} · {c.period} · {site.parentName}
+                </p>
+                <h3 className="mt-1 font-display text-xl">
+                  {c.named ? c.clientName : c.description}
+                </h3>
+                <p className="mt-3 font-display text-3xl text-manga-red">{c.result}</p>
+                <p className="text-xs text-muted">{c.resultLabel}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
         <Link to="/cases" className={cn(buttonVariants({ variant: "outline" }), "mt-8")}>
           All case studies
         </Link>
@@ -405,7 +362,7 @@ function CastBlock() {
   return (
     <section className="border-b-[3px] border-ink">
       <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
-        <Chapter n="08" jp="忍">
+        <Chapter n="06" jp="忍">
           The dojo
         </Chapter>
         <h2 className="mt-4 font-display text-3xl sm:text-4xl">
@@ -416,7 +373,7 @@ function CastBlock() {
           {people.map((p) => (
             <li key={p.name} className="manga-panel overflow-hidden">
               <FrameImg
-                src={p.image}
+                src={p.photo ?? media[p.image]}
                 alt=""
                 className="aspect-[4/5] w-full border-b-[3px] border-ink"
               />
@@ -430,20 +387,25 @@ function CastBlock() {
             </li>
           ))}
         </ul>
+        <Link to="/about" className={cn(buttonVariants({ variant: "outline" }), "mt-8")}>
+          About Shinobi
+        </Link>
       </div>
     </section>
   );
 }
 
 function QuotesBlock() {
+  const shown = testimonials.filter((q) => q.published);
+  if (shown.length === 0) return null;
   return (
     <section className="border-b-[3px] border-ink bg-paper-2/50">
       <div className="mx-auto max-w-7xl space-y-5 px-5 py-14 sm:px-8">
-        <Chapter n="09" jp="声">
-          From the field
+        <Chapter n="07" jp="声">
+          From a Bright Forge SEO client
         </Chapter>
-        {quotes.map((q) => (
-          <SpeechBubble key={q.author} {...q} />
+        {shown.map((q) => (
+          <SpeechBubble key={q.author} text={q.text} author={q.author} role={q.role} />
         ))}
       </div>
     </section>
@@ -451,31 +413,30 @@ function QuotesBlock() {
 }
 
 function IndustriesBlock() {
-  const creative = industries.filter((i) => i.group !== "Other proven sectors");
   return (
     <section className="border-b-[3px] border-ink">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-4">
-        <Chapter n="10" jp="領">
-          Industries
-        </Chapter>
-        <h2 className="mt-4 font-display text-3xl sm:text-4xl">
-          Games, screens, stages
-          <span className="text-manga-red"> and subcultures.</span>
-        </h2>
-        <p className="mt-4 text-sm leading-relaxed text-muted">
-          Search for businesses that make things people play, watch, hear,
-          wear, visit and follow. The creative industries lead the studio.
-        </p>
-        <Link
-          to="/industries"
-          className={cn(buttonVariants({ variant: "outline" }), "mt-7")}
-        >
-          Explore every industry
-        </Link>
+          <Chapter n="08" jp="領">
+            Industries
+          </Chapter>
+          <h2 className="mt-4 font-display text-3xl sm:text-4xl">
+            Games, screens, stages
+            <span className="text-manga-red"> and subcultures.</span>
+          </h2>
+          <p className="mt-4 text-sm leading-relaxed text-muted">
+            Nine sectors, one page each. Every page covers the search problems
+            that sector has and what we do about them.
+          </p>
+          <Link
+            to="/industries"
+            className={cn(buttonVariants({ variant: "outline" }), "mt-7")}
+          >
+            All nine sectors
+          </Link>
         </div>
         <ol className="divide-y-[2px] divide-ink border-y-[2px] border-ink lg:col-span-8">
-          {creative.map((i, index) => (
+          {industries.map((i, index) => (
             <li key={i.slug}>
               <Link
                 to="/industries/$slug"
@@ -501,23 +462,29 @@ function IndustriesBlock() {
   );
 }
 
-function CroBlock() {
+function NotesBlock() {
   return (
-    <section className="border-b-[3px] border-ink">
+    <section className="border-b-[3px] border-ink bg-paper-2/50">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <Chapter n="11" jp="変">
-            Conversion
+        <div className="lg:col-span-4">
+          <Chapter n="09" jp="手記">
+            Field notes
           </Chapter>
           <h2 className="mt-4 font-display text-3xl sm:text-4xl">
-            Rankings without
-            <span className="text-manga-red"> a next step are decoration.</span>
+            Five guides you can use
+            <span className="text-manga-red"> without hiring us.</span>
           </h2>
         </div>
-        <ul className="space-y-3 lg:col-span-7">
-          {croPoints.map((p) => (
-            <li key={p} className="border-b border-ink/15 pb-3 text-sm leading-relaxed">
-              {p}
+        <ul className="divide-y-[2px] divide-ink border-y-[2px] border-ink lg:col-span-8">
+          {noteList.map((n) => (
+            <li key={n.slug}>
+              <Link
+                to="/blog/$slug"
+                params={{ slug: n.slug }}
+                className="block py-4 font-display text-lg hover:text-manga-red"
+              >
+                {n.title}
+              </Link>
             </li>
           ))}
         </ul>
@@ -530,7 +497,7 @@ function FaqBlock() {
   return (
     <section className="border-b-[3px] border-ink">
       <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
-        <Chapter n="12" jp="問">
+        <Chapter n="10" jp="問">
           Questions
         </Chapter>
         <h2 className="mt-4 font-display text-3xl sm:text-4xl">
@@ -554,15 +521,16 @@ function CloseBlock() {
     <section className="border-t-[3px] border-ink bg-paper-2 text-ink">
       <div className="mx-auto grid max-w-7xl gap-8 px-5 py-12 sm:px-8 lg:grid-cols-12 lg:items-center lg:py-14">
         <div className="lg:col-span-5">
-          <Chapter n="13" jp="次">
+          <Chapter n="11" jp="次">
             Next
           </Chapter>
           <h2 className="mt-4 max-w-md font-display text-4xl sm:text-5xl">
             Request a review.
           </h2>
           <p className="mt-4 max-w-md leading-relaxed text-muted">
-            Send the site. We look at search position, commercial gaps and whether
-            there is a fit. If more SEO is not the answer yet, we say so.
+            Send us the site and tell us what you want more of: wishlists,
+            bookings, ticket sales, commissions or subscribers. We read it
+            before we say anything about price.
           </p>
           <Link
             to="/contact"
@@ -595,15 +563,14 @@ export function HomePage() {
     <>
       <Hero />
       <ClientStrip />
-      <ServicesBlock />
       <WhoBlock />
+      <ServicesBlock />
       <First90 />
-      <CommandBlock />
       <CasesBlock />
       <CastBlock />
       <QuotesBlock />
       <IndustriesBlock />
-      <CroBlock />
+      <NotesBlock />
       <FaqBlock />
       <CloseBlock />
     </>

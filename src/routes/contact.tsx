@@ -12,27 +12,45 @@ export const Route = createFileRoute("/contact")({
   component: ContactPage,
   head: () => ({
     meta: [
-      { title: "Contact Shinobi | SEO Agency Philippines" },
+      { title: "Contact Shinobi: Request an SEO Review of Your Site" },
       {
         name: "description",
         content:
-          "Request an SEO or website review for a game, film, music, arts, design or culture-led business. Shinobi is based in Quezon City.",
+          "Send us your site and what you want it to bring in. We read it and reply with what we see. For game studios, film, music, arts and other creative businesses.",
       },
     ],
   }),
 });
 
-function ContactPage() {
-  const [sent, setSent] = useState(false);
+const FORM_NAME = "review-request";
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+function ContactPage() {
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const name = String(data.get("name") ?? "").trim();
-    if (!name) return;
-    setSent(true);
-    toast.success("Review request received. We usually reply within one business day.");
-    e.currentTarget.reset();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    if (!String(data.get("name") ?? "").trim()) return;
+    setState("sending");
+    try {
+      // Netlify Forms: the form is declared in public/__forms.html and posted there.
+      const body = new URLSearchParams();
+      data.forEach((value, key) => body.append(key, String(value)));
+      const response = await fetch("/__forms.html", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: body.toString(),
+      });
+      if (!response.ok) throw new Error(String(response.status));
+      setState("sent");
+      toast.success("Review request sent.");
+      form.reset();
+    } catch {
+      // Never tell a visitor the message arrived when it did not.
+      setState("failed");
+      toast.error(`The form could not send. Please email ${site.email} instead.`);
+    }
   }
 
   return (
@@ -42,26 +60,32 @@ function ContactPage() {
           <div className="lg:col-span-5">
             <span className="chapter-stamp">Final</span>
             <h1 className="mt-5 font-display text-4xl sm:text-6xl">
-              REQUEST A
-              <span className="block text-manga-red">REVIEW.</span>
+              CONTACT SHINOBI
+              <span className="block text-manga-red">REQUEST A REVIEW.</span>
             </h1>
             <p className="mt-5 max-w-md text-muted">
-              Quezon City dojo. SEO agency in the Philippines, and a studio of{" "}
+              Send the site, and tell us about the project, release, catalogue
+              or audience you want it to grow. Say what is stuck. We read the
+              site before we reply, and if SEO is not what it needs yet, we
+              will tell you. Shinobi is a studio of{" "}
               <a
                 href={site.parentUrl}
                 className="text-ink underline underline-offset-4 hover:text-manga-red"
               >
                 {site.parentName}
               </a>
-              . Send the site, project, release, catalogue or audience you need to
-              grow, plus what is stuck. If more SEO is not the answer yet, we say so.
+              , based in Quezon City.
             </p>
             <dl className="mt-10 space-y-4 border-t-[3px] border-ink pt-8 text-sm">
               <div>
                 <dt className="text-[0.6875rem] uppercase tracking-[0.14em] text-faint">
                   Email
                 </dt>
-                <dd className="mt-1">{site.email}</dd>
+                <dd className="mt-1">
+                  <a href={`mailto:${site.email}`} className="underline underline-offset-4 hover:text-manga-red">
+                    {site.email}
+                  </a>
+                </dd>
               </div>
               <div>
                 <dt className="text-[0.6875rem] uppercase tracking-[0.14em] text-faint">
@@ -91,9 +115,17 @@ function ContactPage() {
           </div>
 
           <form
+            name={FORM_NAME}
+            method="post"
             onSubmit={onSubmit}
             className="manga-panel-red space-y-5 p-6 sm:p-8 lg:col-span-7"
           >
+            <input type="hidden" name="form-name" value={FORM_NAME} />
+            <p className="hidden">
+              <label>
+                Leave this empty: <input name="bot-field" tabIndex={-1} autoComplete="off" />
+              </label>
+            </p>
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
                 <Label htmlFor="name">Name</Label>
@@ -119,7 +151,7 @@ function ContactPage() {
               <Input
                 id="market"
                 name="market"
-                placeholder="Philippines, UK, US…"
+                placeholder="UK, US, Australia, Philippines"
               />
             </div>
             <div>
@@ -129,7 +161,7 @@ function ContactPage() {
                 name="problem"
                 required
                 rows={5}
-                placeholder="A launch, weak discovery, a hidden portfolio, a migration, ticket sales, signups or enquiries…"
+                placeholder="A launch, a portfolio nobody finds, a rebuild, ticket sales, signups or enquiries"
               />
             </div>
             <div>
@@ -137,14 +169,20 @@ function ContactPage() {
               <Input
                 id="success"
                 name="success"
-                placeholder="Wishlists, bookings, tickets, sales, streams, signups or qualified enquiries…"
+                placeholder="Wishlists, bookings, tickets, sales, streams or enquiries"
               />
             </div>
             <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <Button type="submit" variant="primary" size="lg">
-                {sent ? "Send another" : "Request the review"}
+              <Button type="submit" variant="primary" size="lg" disabled={state === "sending"}>
+                {state === "sending" ? "Sending" : state === "sent" ? "Send another" : "Request the review"}
               </Button>
-              <p className="text-xs text-faint">Usually one business day.</p>
+              <p className="text-xs text-faint" role="status">
+                {state === "sent"
+                  ? "Sent. We will reply by email."
+                  : state === "failed"
+                    ? `That did not send. Please email ${site.email}.`
+                    : "We reply by email."}
+              </p>
             </div>
           </form>
         </div>

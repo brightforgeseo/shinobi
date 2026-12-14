@@ -7,11 +7,11 @@ export const Route = createFileRoute("/")({
   component: Home,
   head: () => ({
     meta: [
-      { title: "SEO Agency Philippines for Creative Brands | Shinobi" },
+      { title: "Shinobi SEO: Search for Games, Film, Music and the Arts" },
       {
         name: "description",
         content:
-          "SEO and web development from the Philippines for creative brands and ambitious businesses competing worldwide. A Bright Forge SEO studio.",
+          "Shinobi is the creative-sector studio of Bright Forge SEO. Search and web development for game studios, film companies, musicians, podcasts and galleries.",
       },
     ],
     links: [

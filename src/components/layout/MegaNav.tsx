@@ -3,18 +3,10 @@
 import { type ReactNode, useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ChevronDown, Menu, X } from "lucide-react";
-import {
-  development,
-  industries,
-  services,
-  site,
-} from "@/lib/site-data";
+import { industries, services, site } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { AuthSlot } from "@/components/layout/AuthSlot";
-
-const core = services.filter((s) => s.group === "core");
-const strategy = services.filter((s) => s.group === "strategy");
 
 const industryGroups = [...new Set(industries.map((i) => i.group))];
 const industryColumns = industryGroups.reduce<string[][]>(
@@ -24,9 +16,8 @@ const industryColumns = industryGroups.reduce<string[][]>(
   },
   [[], [], []],
 );
-const devGroups = [...new Set(development.map((d) => d.group))];
 
-type Panel = "seo" | "dev" | "ind" | null;
+type Panel = "seo" | "ind" | null;
 
 export function MegaNav() {
   const [panel, setPanel] = useState<Panel>(null);
@@ -66,15 +57,10 @@ export function MegaNav() {
           <MegaTrigger
             label="SEO Services"
             open={panel === "seo"}
-            active={pathname.startsWith("/seo-services") || pathname.startsWith("/command-centre")}
+            active={pathname.startsWith("/seo-services")}
             onEnter={() => setPanel("seo")}
           />
-          <MegaTrigger
-            label="Development"
-            open={panel === "dev"}
-            active={pathname.startsWith("/development")}
-            onEnter={() => setPanel("dev")}
-          />
+          <PlainLink href="/development" label="Development" pathname={pathname} />
           <MegaTrigger
             label="Industries"
             open={panel === "ind"}
@@ -114,7 +100,6 @@ export function MegaNav() {
         >
           <div className="mx-auto max-w-7xl px-6 py-7">
             {panel === "seo" ? <SeoMega /> : null}
-            {panel === "dev" ? <DevMega /> : null}
             {panel === "ind" ? <IndMega /> : null}
           </div>
         </div>
@@ -140,29 +125,10 @@ export function MegaNav() {
                 {s.name}
               </Link>
             ))}
-            <Link to="/command-centre" className="block py-2 text-sm">
-              SEO Command Centre
-            </Link>
           </MobileGroup>
-          <MobileGroup
-            label="Development"
-            open={mobileOpen === "dev"}
-            onToggle={() => setMobileOpen((v) => (v === "dev" ? null : "dev"))}
-          >
-            <Link to="/development" className="block py-2 font-display text-sm text-manga-red">
-              All development
-            </Link>
-            {development.map((d) => (
-              <Link
-                key={d.slug}
-                to="/development/$slug"
-                params={{ slug: d.slug }}
-                className="block py-2 text-sm"
-              >
-                {d.name}
-              </Link>
-            ))}
-          </MobileGroup>
+          <Link to="/development" className="flex min-h-11 items-center font-display">
+            Development
+          </Link>
           <MobileGroup
             label="Industries"
             open={mobileOpen === "ind"}
@@ -238,7 +204,7 @@ function PlainLink({
   label,
   pathname,
 }: {
-  href: "/cases" | "/blog" | "/about";
+  href: "/cases" | "/blog" | "/about" | "/development";
   label: string;
   pathname: string;
 }) {
@@ -259,10 +225,10 @@ function PlainLink({
 function SeoMega() {
   return (
     <div className="grid gap-8 lg:grid-cols-12">
-      <div className="lg:col-span-4">
-        <p className="font-display text-xs tracking-[0.18em] text-manga-red">CORE SEO</p>
-        <ul className="mt-3 space-y-1">
-          {core.map((s) => (
+      <div className="lg:col-span-9">
+        <p className="font-display text-xs tracking-[0.18em] text-manga-red">SEO SERVICES</p>
+        <ul className="mt-3 grid gap-1 sm:grid-cols-2 lg:grid-cols-3">
+          {services.map((s) => (
             <li key={s.slug}>
               <Link
                 to="/seo-services/$slug"
@@ -276,77 +242,16 @@ function SeoMega() {
           ))}
         </ul>
       </div>
-      <div className="lg:col-span-5">
-        <p className="font-display text-xs tracking-[0.18em] text-manga-red">
-          STRATEGY & GROWTH
-        </p>
-        <ul className="mt-3 grid gap-1 sm:grid-cols-2">
-          {strategy.map((s) => (
-            <li key={s.slug}>
-              <Link
-                to="/seo-services/$slug"
-                params={{ slug: s.slug }}
-                className="block border-[2px] border-transparent px-2 py-2 hover:border-ink hover:bg-panel"
-              >
-                <span className="font-display text-sm">{s.name}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
       <div className="manga-panel-red p-4 lg:col-span-3">
-        <p className="font-display text-xs text-manga-red">SPECIAL</p>
-        <p className="mt-2 font-display text-xl">SEO Command Centre</p>
+        <p className="font-display text-xl">Not sure which?</p>
         <p className="mt-2 text-sm text-muted">
-          Evidence-led operations. Not another dashboard.
+          The services page says which one fits which problem.
         </p>
-        <Link
-          to="/command-centre"
-          className="mt-4 inline-block font-display text-sm text-manga-red"
-        >
-          Open the centre →
-        </Link>
         <Link
           to="/seo-services"
-          className="mt-3 block font-display text-sm"
+          className="mt-4 inline-block font-display text-sm text-manga-red"
         >
           All SEO services →
-        </Link>
-      </div>
-    </div>
-  );
-}
-
-function DevMega() {
-  return (
-    <div className="grid gap-8 md:grid-cols-3">
-      {devGroups.map((g) => (
-        <div key={g}>
-          <p className="font-display text-xs tracking-[0.18em] text-manga-red">{g.toUpperCase()}</p>
-          <ul className="mt-3 space-y-1">
-            {development
-              .filter((d) => d.group === g)
-              .map((d) => (
-                <li key={d.slug}>
-                  <Link
-                    to="/development/$slug"
-                    params={{ slug: d.slug }}
-                    className="block px-2 py-2 font-display text-sm hover:bg-panel"
-                  >
-                    {d.name}
-                  </Link>
-                </li>
-              ))}
-          </ul>
-        </div>
-      ))}
-      <div className="manga-panel p-4">
-        <p className="font-display text-xl">Built to be crawled.</p>
-        <p className="mt-2 text-sm text-muted">
-          Framework work with a render path Googlebot and buyers both see.
-        </p>
-        <Link to="/development" className="mt-3 inline-block font-display text-sm text-manga-red">
-          All development →
         </Link>
       </div>
     </div>

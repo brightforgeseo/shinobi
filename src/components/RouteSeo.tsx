@@ -1,5 +1,5 @@
 import { useRouterState } from "@tanstack/react-router";
-import { pageGraph, seoPolicy, cleanPath } from "@/lib/technical-seo";
+import { pageGraph, seoPolicy, cleanPath, type ArticleMeta } from "@/lib/technical-seo";
 import { faqs as homeFaqs } from "@/lib/site-data";
 import { publicRoutes } from "@/lib/public-routes";
 import { visibleServiceFaqs } from "@/lib/service-pages";
@@ -11,12 +11,11 @@ export function RouteSeo() {
   const description = [...meta].reverse().find(item => item && "name" in item && item.name === "description");
   const content = description && "content" in description ? description.content || "" : "";
   const article = /^\/blog\/[^/]+\/?$/.test(pathname);
-  const data = matches.at(-1)?.loaderData as { faqs?: { q: string; a: string }[]; shape?: string; article?: { title: string } } | undefined;
+  const data = matches.at(-1)?.loaderData as { faqs?: { q: string; a: string }[]; article?: { title: string }; articleMeta?: ArticleMeta } | undefined;
   const path = cleanPath(pathname);
-  // Match the rendered templates, not every FAQ sitting in the source data.
-  const faqs = path === "/" ? homeFaqs : path.startsWith("/seo-services/")
-    ? data?.faqs ? visibleServiceFaqs({ faqs: data.faqs }) : []
-    : /^\/(industries|development)(\/|$)/.test(path) ? data?.faqs || [] : [];
+  // FAQ schema only where the same questions and answers are visible on the page:
+  // the home page and the service pages. Industry pages publish none.
+  const faqs = path === "/" ? homeFaqs : path.startsWith("/seo-services/") && data?.faqs ? visibleServiceFaqs({ faqs: data.faqs }) : [];
   const schemaTitle = data?.article?.title || title;
   return <>
     <meta name="robots" content={policy.robots} />
@@ -24,6 +23,7 @@ export function RouteSeo() {
     <meta property="og:type" content={article ? "article" : "website"} />
     <meta property="og:title" content={title} /><meta name="twitter:title" content={title} />
     <meta property="og:description" content={content} /><meta name="twitter:description" content={content} />
-    {policy.canonical && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageGraph(path, schemaTitle, content, faqs)).replace(/</g, "\\u003c") }} />}
+    {article && data?.articleMeta && <><meta property="article:published_time" content={data.articleMeta.published} /><meta property="article:modified_time" content={data.articleMeta.updated} /></>}
+    {policy.canonical && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageGraph(path, schemaTitle, content, faqs, article ? data?.articleMeta : undefined)).replace(/</g, "\\u003c") }} />}
   </>;
 }

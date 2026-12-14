@@ -2,45 +2,47 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHero } from "@/components/content/PageHero";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { buttonVariants } from "@/components/ui/button";
-import { first90, services } from "@/lib/site-data";
+import { first90, services, site } from "@/lib/site-data";
 
 export const Route = createFileRoute("/seo-services/")({
   component: Page,
   head: () => ({
     meta: [
-      { title: "SEO Services Philippines | Shinobi by Bright Forge" },
+      { title: "SEO Services for Creative Businesses and Studios | Shinobi" },
       {
         name: "description",
         content:
-          "SEO services from the Philippines for creative industries and ambitious businesses: technical, content, ecommerce, B2B and international SEO.",
+          "Six SEO services for creative websites: technical SEO, audits and rewrites, ecommerce, AI search, website migration and white label work for agencies.",
       },
     ],
   }),
 });
 
 function Page() {
-  const core = services.filter((s) => s.group === "core");
-  const strategy = services.filter((s) => s.group === "strategy");
   return (
     <SiteShell>
       <PageHero
         chapter="02"
         jp="術"
         kicker="SEO services"
-        title="DISCOVERY FOR"
-        red="CREATIVE WORK."
+        title="SEO SERVICES"
+        red="FOR CREATIVE BUSINESSES."
+        slogan="DISCOVERY FOR CREATIVE WORK."
       >
-        Technical SEO, content, authority and web development for creative and entertainment brands.
-        The same commercial standard applies across creative industries and ambitious businesses.
-        We work around launches, catalogues, portfolios, products, audiences and
-        commercial routes, not generic content volume. Shinobi is a studio of Bright Forge SEO.
+        Six services, each one for sites where the work is visual, timed to a
+        release or sold through a catalogue. If you need general SEO for another
+        kind of business, our parent company{" "}
+        <a href={site.parentUrl} className="text-ink underline underline-offset-4 hover:text-manga-red">
+          {site.parentName}
+        </a>{" "}
+        is the better fit.
       </PageHero>
 
       <section className="border-b-[3px] border-ink">
         <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
-          <h2 className="font-display text-3xl">Core SEO</h2>
+          <h2 className="font-display text-3xl">What we do</h2>
           <ol className="mt-8 divide-y-[3px] divide-ink border-y-[3px] border-ink">
-            {core.map((s) => (
+            {services.map((s) => (
               <li key={s.slug}>
                 <Link
                   to="/seo-services/$slug"
@@ -63,43 +65,33 @@ function Page() {
       <section className="border-b-[3px] border-ink bg-paper-2/50">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <h2 className="font-display text-3xl">Strategy & growth</h2>
+            <h2 className="font-display text-3xl">Which one do you need?</h2>
             <p className="mt-4 max-w-sm leading-relaxed text-muted">
-              The growth layer depends on the business model. A game launch, venue,
-              catalogue and agency pipeline do not need the same mix.
+              Most projects start with an audit, because it tells both of us
+              which of the others is worth paying for.
             </p>
-            <Link
-              to="/command-centre"
-              className="mt-8 block border-l-[5px] border-manga-red bg-ink p-5 text-paper"
-            >
-              <p className="font-display text-xs text-manga-cyan">SPECIAL</p>
-              <p className="mt-2 font-display text-xl">SEO Command Centre</p>
-              <p className="mt-2 text-sm text-paper/70">
-                Monitoring, QA and approval gates for active campaigns.
-              </p>
-            </Link>
           </div>
-          <ol className="divide-y-[2px] divide-ink border-y-[3px] border-ink lg:col-span-8">
-            {strategy.map((s) => (
-              <li key={s.slug}>
-                <Link
-                  to="/seo-services/$slug"
-                  params={{ slug: s.slug }}
-                  className="grid gap-2 py-5 hover:text-manga-red sm:grid-cols-[11rem_1fr_auto] sm:items-start"
-                >
-                  <h3 className="font-display text-lg">{s.name}</h3>
-                  <p className="text-sm leading-relaxed text-muted">{s.lede}</p>
-                  <span className="font-display text-sm text-manga-red">→</span>
-                </Link>
-              </li>
+          <dl className="divide-y-[2px] divide-ink border-y-[3px] border-ink lg:col-span-8">
+            {[
+              ["The site looks right and nobody finds it", "Start with an SEO audit. If the cause is that the pages cannot be read, technical SEO follows."],
+              ["A rebuild or relaunch is coming", "Website migration, planned before the new design is signed off."],
+              ["You sell products", "Ecommerce SEO, for categories, collections and product pages."],
+              ["AI assistants describe you wrongly, or leave you out", "AI search."],
+              ["You are an agency and your client wants SEO", "White label SEO."],
+              ["The site has to be built first", "See web development."],
+            ].map(([q, a]) => (
+              <div key={q} className="grid gap-2 py-5 sm:grid-cols-[18rem_1fr]">
+                <dt className="font-display text-lg">{q}</dt>
+                <dd className="text-sm leading-relaxed text-muted">{a}</dd>
+              </div>
             ))}
-          </ol>
+          </dl>
         </div>
       </section>
 
       <section className="border-b-[3px] border-ink">
         <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
-          <h2 className="font-display text-3xl">First 90 days</h2>
+          <h2 className="font-display text-3xl">The first three months</h2>
           <ol className="mt-8 border-l-[5px] border-manga-red">
             {first90.map((s) => (
               <li
@@ -118,7 +110,7 @@ function Page() {
       <section className="bg-manga-red text-paper">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-5 py-14 sm:px-8 md:flex-row md:items-center">
           <p className="max-w-xl font-display text-3xl">
-            Bring the title, release, catalogue, portfolio or platform.
+            Send the site and tell us what you want it to bring in.
           </p>
           <Link to="/contact" className={buttonVariants({ variant: "invert", size: "lg" })}>
             Request a review
