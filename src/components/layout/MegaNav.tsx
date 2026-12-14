@@ -9,13 +9,27 @@ import { buttonVariants } from "@/components/ui/button";
 import { AuthSlot } from "@/components/layout/AuthSlot";
 
 const industryGroups = [...new Set(industries.map((i) => i.group))];
-const industryColumns = industryGroups.reduce<string[][]>(
-  (columns, group, index) => {
-    columns[index % 3].push(group);
-    return columns;
-  },
-  [[], [], []],
-);
+// Balance the three columns by number of links, not number of groups: the
+// largest groups are placed first, each into the shortest column so far. Each
+// column then keeps the original group order, and the columns are ordered by
+// their first group, so the first sector in the data still leads the menu.
+const groupSize = (group: string) => industries.filter((i) => i.group === group).length;
+const industryColumns = (() => {
+  const columns: string[][] = [[], [], []];
+  const sizes = [0, 0, 0];
+  [...industryGroups]
+    .sort((x, y) => groupSize(y) - groupSize(x))
+    .forEach((group) => {
+      const target = sizes.indexOf(Math.min(...sizes));
+      columns[target].push(group);
+      sizes[target] += groupSize(group);
+    });
+  const order = (group: string) => industryGroups.indexOf(group);
+  columns.forEach((column) => column.sort((x, y) => order(x) - order(y)));
+  return columns
+    .filter((column) => column.length > 0)
+    .sort((x, y) => order(x[0]) - order(y[0]));
+})();
 
 type Panel = "seo" | "ind" | null;
 
@@ -48,7 +62,7 @@ export function MegaNav() {
               alt="Shinobi Search Dojo"
               width={1280}
               height={512}
-              className="block h-[7.25rem] w-auto max-w-none object-contain object-left"
+              className="block h-[7.25rem] w-auto max-w-none object-contain object-left lg:h-[5.5rem] xl:h-[7.25rem]"
             />
           </picture>
         </Link>
@@ -188,8 +202,10 @@ function MegaTrigger({
       type="button"
       onMouseEnter={onEnter}
       onFocus={onEnter}
+      onClick={onEnter}
+      aria-expanded={open}
       className={cn(
-        "inline-flex items-center gap-1 px-3 py-2 font-display text-[0.78rem] tracking-wide",
+        "inline-flex items-center gap-1 px-2 xl:whitespace-nowrap py-2 font-display text-[0.78rem] tracking-wide xl:px-3",
         open || active ? "text-manga-red" : "text-ink hover:text-manga-red",
       )}
     >
@@ -213,7 +229,7 @@ function PlainLink({
     <Link
       to={href}
       className={cn(
-        "px-3 py-2 font-display text-[0.78rem] tracking-wide",
+        "px-2 py-2 font-display xl:whitespace-nowrap text-[0.78rem] tracking-wide xl:px-3",
         active ? "text-manga-red" : "text-ink hover:text-manga-red",
       )}
     >
