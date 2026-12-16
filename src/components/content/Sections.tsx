@@ -1,19 +1,23 @@
 import { Kicker, Note, RuleList, Spine } from "@/components/content/Editorial";
 import { BlogInline } from "@/lib/blog-markdown";
+import { Plus } from "lucide-react";
 import type { Block, Section } from "@/content/types";
 
-/** Text with [label](/path) links turned into anchors. */
 export function Rich({ text }: { text: string }) {
   return <BlogInline text={text} />;
 }
 
 function Head({ s, wide = false }: { s: Section; wide?: boolean }) {
   return (
-    <div className={wide ? "max-w-3xl" : undefined}>
+    <div className={wide ? "max-w-4xl" : "lg:sticky lg:top-32 lg:self-start"}>
       {s.kicker ? <Kicker>{s.kicker}</Kicker> : null}
-      <h2 className={`font-display text-3xl leading-tight ${s.kicker ? "mt-3" : ""}`}>{s.heading}</h2>
+      <h2
+        className={`origin-left -skew-x-3 font-display text-[clamp(2rem,3.2vw,3.3rem)] uppercase leading-[1.14] ${s.kicker ? "mt-4" : ""}`}
+      >
+        {s.heading}
+      </h2>
       {"intro" in s && s.intro ? (
-        <p className="mt-4 max-w-prose leading-relaxed text-muted">
+        <p className="mt-5 max-w-prose text-[1.065rem] leading-relaxed text-muted">
           <Rich text={s.intro} />
         </p>
       ) : null}
@@ -22,19 +26,18 @@ function Head({ s, wide = false }: { s: Section; wide?: boolean }) {
 }
 
 const rich = (items: Block[]) =>
-  items.map((item) => ({ name: item.name, text: <Rich text={item.text} /> }));
+  items.map(({ name, text }) => ({ name, text: <Rich text={text} /> }));
+const columns = "grid gap-7 lg:grid-cols-[34%_1fr] lg:gap-16";
 
 function Body({ s }: { s: Section }) {
   switch (s.kind) {
     case "prose":
       return (
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <Head s={s} />
-          </div>
-          <div className="space-y-5 lg:col-span-8">
+        <div className={columns}>
+          <Head s={s} />
+          <div className="space-y-5">
             {s.paragraphs.map((p, i) => (
-              <p key={i} className="max-w-prose text-[1.05rem] leading-relaxed text-muted">
+              <p key={i} className="max-w-prose text-[1.075rem] leading-[1.75] text-ink-soft">
                 <Rich text={p} />
               </p>
             ))}
@@ -57,35 +60,50 @@ function Body({ s }: { s: Section }) {
       );
     case "steps":
       return (
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <Head s={s} />
-          </div>
-          <div className="lg:col-span-8">
-            <Spine items={rich(s.items)} />
-          </div>
+        <div className={columns}>
+          <Head s={s} />
+          <Spine items={rich(s.items)} />
         </div>
       );
     case "table":
       return (
         <>
           <Head s={s} wide />
-          <div className="mt-8 overflow-x-auto">
-            <table className="w-full min-w-[36rem] border-[3px] border-ink text-left text-sm">
-              <thead className="bg-ink font-display text-paper">
+          <div className="manga-panel mt-8">
+            <table
+              className="block w-full table-fixed text-left [overflow-wrap:anywhere] md:table"
+              aria-label={s.heading}
+            >
+              <thead className="bg-ink text-paper max-md:sr-only">
                 <tr>
-                  {s.columns.map((c) => (
-                    <th key={c} scope="col" className="px-4 py-3">
+                  {s.columns.map((c, i) => (
+                    <th
+                      key={c}
+                      scope="col"
+                      className={`px-5 py-4 text-lg leading-snug ${i === 0 ? "w-[24%]" : ""}`}
+                    >
                       {c}
                     </th>
                   ))}
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="block md:table-row-group">
                 {s.rows.map((row, i) => (
-                  <tr key={i} className="border-t-[2px] border-ink align-top">
+                  <tr
+                    key={i}
+                    className="block border-t-2 border-ink align-top first:border-t-0 md:table-row md:even:bg-paper md:hover:bg-paper-2"
+                  >
                     {row.map((cell, j) => (
-                      <td key={j} className={j === 0 ? "px-4 py-4 font-semibold" : "px-4 py-4 text-muted"}>
+                      <td
+                        key={j}
+                        className={`block px-5 py-4 md:table-cell ${j === 0 ? "font-bold max-md:bg-ink max-md:text-lg max-md:text-paper" : "text-ink-soft max-md:last:pt-0"}`}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={`mb-1 block text-xs font-bold uppercase tracking-widest md:hidden ${j === 0 ? "text-paper/80" : "text-manga-red-deep"}`}
+                        >
+                          {s.columns[j]}
+                        </span>
                         <Rich text={cell} />
                       </td>
                     ))}
@@ -98,43 +116,39 @@ function Body({ s }: { s: Section }) {
       );
     case "questions":
       return (
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <Head s={s} />
-          </div>
-          <dl className="divide-y-[2px] divide-ink border-y-[2px] border-ink lg:col-span-8">
+        <div className={columns}>
+          <Head s={s} />
+          <div className="divide-y-2 divide-ink border-y-2 border-ink">
             {s.items.map((item) => (
-              <div key={item.q} className="py-5">
-                <dt className="font-display text-lg leading-snug">{item.q}</dt>
-                <dd className="mt-2 max-w-prose text-sm leading-relaxed text-muted">
+              <details key={item.q} className="group">
+                <summary className="flex list-none items-start justify-between gap-5 py-5 text-xl leading-snug font-bold tracking-tight hover:text-manga-red-deep [&::-webkit-details-marker]:hidden">
+                  {item.q}
+                  <Plus
+                    aria-hidden="true"
+                    className="mt-1 size-6 shrink-0 motion-safe:transition-transform group-open:rotate-45 group-open:text-manga-red-deep"
+                  />
+                </summary>
+                <p className="max-w-prose pb-6 leading-relaxed text-ink-soft">
                   <Rich text={item.a} />
-                </dd>
-              </div>
+                </p>
+              </details>
             ))}
-          </dl>
+          </div>
         </div>
       );
     case "compare":
       return (
         <>
           <Head s={s} wide />
-          <div className="mt-8 grid border-[3px] border-ink md:grid-cols-2">
+          <div className="manga-panel-red mt-8 grid md:grid-cols-2">
             {[s.left, s.right].map((side, i) => (
-              <div
-                key={side.title}
-                className={
-                  i === 0
-                    ? "border-b-[3px] border-ink p-6 md:border-b-0 md:border-r-[3px]"
-                    : "bg-ink p-6 text-paper"
-                }
-              >
-                <h3 className={`font-display text-xl ${i === 0 ? "" : "text-paper"}`}>{side.title}</h3>
-                <ul className="mt-4 space-y-3">
+              <div key={side.title} className={`p-6 sm:p-9 ${i ? "bg-ink text-paper" : ""}`}>
+                <h3 className="font-display text-[clamp(1.6rem,2.4vw,2.3rem)] leading-tight uppercase">
+                  {side.title}
+                </h3>
+                <ul className="mt-6 space-y-5">
                   {side.items.map((item) => (
-                    <li
-                      key={item}
-                      className={`border-l-[3px] border-manga-red pl-3 text-sm leading-relaxed ${i === 0 ? "text-muted" : "text-paper/75"}`}
-                    >
+                    <li key={item} className="border-l-[3px] border-manga-red pl-4 leading-relaxed">
                       <Rich text={item} />
                     </li>
                   ))}
@@ -148,11 +162,16 @@ function Body({ s }: { s: Section }) {
       return (
         <>
           <Head s={s} wide />
-          <ul className="mt-8 grid gap-4 md:grid-cols-2">
+          <ul
+            className={`mt-8 grid gap-6 ${s.items.length === 3 ? "lg:grid-cols-3" : "md:grid-cols-2"}`}
+          >
             {s.items.map((item, i) => (
-              <li key={item.name} className={i % 3 === 0 ? "manga-panel-red p-5" : "manga-panel p-5"}>
-                <h3 className="font-display text-xl">{item.name}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
+              <li
+                key={item.name}
+                className={`p-6 ${i % 2 === 0 ? "manga-panel-red" : "manga-panel"}`}
+              >
+                <h3 className="font-display text-[1.7rem] leading-tight uppercase">{item.name}</h3>
+                <p className="mt-3 leading-relaxed text-ink-soft">
                   <Rich text={item.text} />
                 </p>
               </li>
@@ -163,15 +182,38 @@ function Body({ s }: { s: Section }) {
   }
 }
 
+const sectionId = (section: Section) =>
+  (section.kicker || section.heading)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/-$/, "");
+
 export function Sections({ sections }: { sections: Section[] }) {
   return (
     <>
+      <nav aria-label="On this page" className="bg-ink text-paper">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-3 px-5 py-5 sm:px-8">
+          <span className="font-display text-lg tracking-wide uppercase text-red-400">
+            On this page
+          </span>
+          {sections.map((s) => (
+            <a
+              key={s.heading}
+              className="py-1 text-[.95rem] font-bold underline decoration-paper/40 underline-offset-4 hover:decoration-red-400"
+              href={`#${sectionId(s)}`}
+            >
+              {s.kicker ?? s.heading}
+            </a>
+          ))}
+        </div>
+      </nav>
       {sections.map((s, i) => (
         <section
+          id={sectionId(s)}
           key={s.heading}
-          className={`border-b-[3px] border-ink ${i % 2 ? "bg-paper-2/50" : ""}`}
+          className={`border-b-[3px] border-ink ${i % 2 ? "bg-paper-2/40" : ""}`}
         >
-          <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
+          <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
             <Body s={s} />
           </div>
         </section>

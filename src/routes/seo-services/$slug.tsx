@@ -1,3 +1,4 @@
+import { media } from "@/lib/media";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { PageHero } from "@/components/content/PageHero";
 import { ServiceBody } from "@/components/content/ServiceBody";
@@ -17,12 +18,20 @@ export const Route = createFileRoute("/seo-services/$slug")({
       { title: loaderData?.seoTitle ?? "SEO Services | Shinobi" },
       {
         name: "description",
-        content:
-          loaderData?.metaDescription ?? "",
+        content: loaderData?.metaDescription ?? "",
       },
     ],
   }),
 });
+
+const covers = {
+  crawl: { art: media.caseKite, treatment: "screen" },
+  findings: { art: media.strategyTable, treatment: "photo" },
+  cluster: { art: media.caseHelio, treatment: "print" },
+  answer: { art: media.heroShinobi, treatment: "poster" },
+  timeline: { art: "/images/war-map-v2.jpg", treatment: "print" },
+  split: { art: "/images/studio-desk.jpg", treatment: "poster" },
+} as const;
 
 function Page() {
   const s = Route.useLoaderData();
@@ -30,9 +39,11 @@ function Page() {
   return (
     <SiteShell>
       <PageHero
+        {...covers[s.shape]}
+        action={{ label: "Request an SEO review", href: "/contact" }}
         chapter={s.index}
         jp={s.jp}
-        kicker={`${s.mangaName} · ${s.name}`}
+        kicker="SEO services"
         title={s.h1}
         red={s.red}
       >
@@ -41,14 +52,16 @@ function Page() {
       <ServiceBody s={s} />
       <section className="border-b-[3px] border-ink bg-paper-2/45">
         <div className="mx-auto grid max-w-7xl gap-6 px-5 py-10 sm:px-8 lg:grid-cols-12">
-          <p className="font-display text-xl lg:col-span-4">How this applies in your sector</p>
+          <p className="font-display uppercase text-3xl lg:col-span-4">
+            How this applies in your sector
+          </p>
           <ul className="flex flex-wrap gap-x-5 gap-y-2 lg:col-span-8">
             {industries.map((industry) => (
               <li key={industry.slug}>
                 <Link
                   to="/industries/$slug"
                   params={{ slug: industry.slug }}
-                  className="text-sm underline decoration-ink/30 underline-offset-4 hover:text-manga-red"
+                  className="text-base underline decoration-manga-red underline-offset-4 hover:text-manga-red-deep"
                 >
                   {industry.name}
                 </Link>

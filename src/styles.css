@@ -1,23 +1,53 @@
 @import "tailwindcss";
+@import "./components/layout/navigation.css";
+@import "./components/home/home.css";
+
+@font-face {
+  font-family: ImpactDojo;
+  src: url(/dojo-fonts/anton.woff) format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: Marker;
+  src: url(/dojo-fonts/permanentmarker.woff) format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: DM;
+  src: url(/dojo-fonts/dm-400.woff) format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: DM;
+  src: url(/dojo-fonts/dm-700.woff) format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --brush: Marker, cursive;
+  --display: ImpactDojo, Impact, sans-serif;
+  --skin: url(/dojo/paper.svg) var(--color-paper);
+}
 
 @theme {
-  --color-ink: #0c0c10;
+  --color-ink: #121210;
   --color-ink-soft: #1c1c24;
-  --color-paper: #fff6e8;
+  --color-paper: #fbf5e9;
   --color-paper-2: #f3e6d0;
   --color-paper-3: #e5d4b4;
   --color-panel: #fffdf8;
-  --color-manga-red: #ee2430;
+  --color-manga-red: #d91f1c;
   --color-manga-red-deep: #c01520;
   --color-manga-cyan: #14c4d6;
-  --color-cinnabar: #ee2430;
+  --color-cinnabar: #d91f1c;
   --color-cinnabar-deep: #c01520;
   --color-muted: #5c564c;
-  --color-faint: #8a8274;
+  --color-faint: #625b51;
   --color-rule: #1a1a1a;
 
-  --font-display: "Dela Gothic One", "Noto Sans JP", system-ui, sans-serif;
-  --font-sans: "Noto Sans JP", "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: ImpactDojo, "Noto Sans JP", system-ui, sans-serif;
+  --font-sans: DM, "Noto Sans JP", "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
   --radius-xs: 0.125rem;
@@ -31,6 +61,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-behavior: smooth;
+    scroll-padding-top: clamp(92px, 8.5vw, 124px);
     overflow-x: clip;
   }
 
@@ -154,5 +185,44 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+@layer base {
+  :focus-visible {
+    outline: 3px solid #087b83;
+    outline-offset: 4px;
+  }
+  ::selection {
+    color: #fff;
+    background: #bb1614;
+  }
+}
+.dojo-surface {
+  background: var(--skin);
+}
+.font-display {
+  font-weight: 400;
+}
+.sh-button {
+  appearance: none;
+  -webkit-appearance: none;
+  aspect-ratio: auto;
+  border-radius: 0;
+  max-width: 100%;
+  height: auto;
+  line-height: 1.35;
+  text-align: center;
+  flex-shrink: 0;
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

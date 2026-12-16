@@ -20,29 +20,50 @@ test("homepage media stays out of the server-rendered HTML payload", () => {
   assert.doesNotMatch(media, /\?inline/);
 });
 
-test("homepage positioning copy uses a paper caption over the video", () => {
+test("homepage keeps the positioning copy and both cover choices in the hero", () => {
   const home = read("src/components/home/HomePage.tsx");
+  assert.match(home, /SEO and web development for studios/);
+  assert.match(home, /Bright Forge SEO studio/);
+  assert.match(home, /href=\{site.parentUrl\}/);
+  assert.match(home, /cinema && <Scene/);
+  assert.match(home, /aria-pressed=\{!cinema\}/);
+  assert.match(home, /aria-pressed=\{cinema\}/);
+});
+
+test("the cinematic cover has contrast and keeps the copy on the right at desktop widths", () => {
+  const css = read("src/components/home/home.css");
+  assert.match(css, /\.cinematic \.hero-copy\s*\{\s*margin-left: auto/);
+  assert.match(css, /\.scene:after\s*\{[^}]*linear-gradient\(\s*270deg/);
+  assert.match(css, /\.hero\.cinematic\s*\{\s*color: var\(--paper\)/);
+});
+
+test("review and industry links keep their label width and can wrap as a pair", () => {
+  const home = read("src/components/home/HomePage.tsx");
+  const css = read("src/components/home/home.css");
+  assert.match(home, /className="sh-action sh-primary" to="\/contact"/);
+  assert.match(home, /href="#industries" className="sh-action sh-secondary"/);
   assert.match(
-    home,
-    /manga-panel[^>]*bg-paper\/95[^>]*text-ink/,
+    css,
+    /\.dojo-home \.sh-action\s*\{[^}]*min-inline-size: max-content;[^}]*border-radius: 0;/,
   );
-  assert.match(home, /font-bold text-manga-red underline/);
-  assert.doesNotMatch(home, /text-white[^>]*>\s*Search and web development/s);
+  assert.match(css, /\.dojo-home \.sh-actions\s*\{[^}]*flex-wrap: wrap/);
+  assert.match(css, /\.hero-copy \.sh-actions\s*\{[^}]*grid-template-columns: 1fr;/);
 });
 
-test("desktop hero content sits to the right of the woman", () => {
+test("industry examples cover every sector and always show the problem alongside the solution", async () => {
+  await import("./ts-hooks.mjs");
+  const { sectorExamples } = await import("../src/components/home/sector-examples.ts");
+  const { industries } = await import("../src/lib/site-data.ts");
+  assert.deepEqual(sectorExamples.map((s) => s.slug).sort(), industries.map((s) => s.slug).sort());
+  for (const s of sectorExamples) assert.ok(s.query && s.solution && s.problem);
   const home = read("src/components/home/HomePage.tsx");
-  assert.match(home, /bg-gradient-to-r[^\n]*lg:bg-gradient-to-l/);
-  assert.match(home, /max-w-xl lg:ml-auto/);
+  assert.match(home, /sector\.query[\s\S]*sector\.problem[\s\S]*sector\.solution/);
 });
 
-test("homepage close uses a compact paper briefing panel, not a red or black slab", () => {
+test("homepage close includes the review link and next steps on the illustrated paper background", () => {
   const home = read("src/components/home/HomePage.tsx");
-  assert.match(home, /bg-paper-2 text-ink/);
-  assert.match(home, /border-\[3px\] border-ink bg-paper/);
-  assert.match(home, /nextSteps\.map/);
-  assert.doesNotMatch(home, /overflow-hidden bg-manga-red text-paper/);
-  assert.doesNotMatch(home, /function CloseBlock\(\)[\s\S]*?<section className="[^"]*bg-ink/);
+  assert.match(home, /function CloseBlock\(\)[\s\S]*?<ReviewLink[\s\S]*?nextSteps\.map/);
+  assert.match(read("src/components/home/home.css"), /\.end:before\s*\{[^}]*kanji-splash\.jpg/);
 });
 
 test("critical homepage artwork is prioritised and the video file is kept", () => {

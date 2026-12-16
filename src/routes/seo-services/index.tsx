@@ -1,3 +1,15 @@
+import { useState } from "react";
+import {
+  ChevronDown,
+  CodeXml,
+  Files,
+  ShoppingBag,
+  Sparkles,
+  Route as RouteIcon,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
+import { media } from "@/lib/media";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHero } from "@/components/content/PageHero";
 import { SiteShell } from "@/components/layout/SiteShell";
@@ -18,6 +30,124 @@ export const Route = createFileRoute("/seo-services/")({
   }),
 });
 
+const icons: Record<string, LucideIcon> = {
+  "technical-seo": CodeXml,
+  "seo-audits": Files,
+  "ecommerce-seo": ShoppingBag,
+  "ai-search": Sparkles,
+  "website-migration": RouteIcon,
+  "white-label": Users,
+};
+
+const startingPoints = [
+  {
+    problem: "Nobody finds our site",
+    slug: "seo-audits",
+    answer:
+      "Start with an SEO audit. If the cause is that the pages cannot be read, technical SEO follows.",
+  },
+  {
+    problem: "Our work loads on click",
+    slug: "technical-seo",
+    answer:
+      "Check what search engines receive before a visitor clicks. Make each piece of work available at its own web address.",
+  },
+  {
+    problem: "We’re relaunching",
+    slug: "website-migration",
+    answer:
+      "Plan the website migration before the new design is signed off. Match old addresses to the new pages so customers can still find you.",
+  },
+  {
+    problem: "We sell products online",
+    slug: "ecommerce-seo",
+    answer:
+      "Start with ecommerce SEO for categories, collections and product pages. Give seasonal launches somewhere to send shoppers when the range changes.",
+  },
+  {
+    problem: "AI gets our details wrong",
+    slug: "ai-search",
+    answer:
+      "Check what your site says about the studio, your work and your people. Then measure which AI answers cite or refer visitors to those pages.",
+  },
+  {
+    problem: "Our client needs SEO",
+    slug: "white-label",
+    answer:
+      "White label SEO lets your team keep the client relationship. We handle the search work and provide reports under your name.",
+  },
+  {
+    problem: "We need a website first",
+    slug: "development",
+    answer:
+      "Plan the site structure with the design. Make sure every release, collection or project has a page people can find and share.",
+  },
+];
+
+function ServiceFinder() {
+  const [index, setIndex] = useState(0);
+  const point = startingPoints[index];
+  const service = services.find((item) => item.slug === point.slug);
+  return (
+    <section id="service-finder" className="border-b-[3px] border-ink bg-ink text-paper">
+      <div className="mx-auto grid max-w-7xl items-center gap-7 px-5 py-12 sm:px-8 lg:grid-cols-[1fr_1.15fr] lg:gap-16 lg:py-16">
+        <div className="min-w-0">
+          <h2 className="mb-3 -skew-x-3 font-display text-4xl leading-tight uppercase sm:text-5xl">
+            Which service do you need?
+          </h2>
+          <p className="max-w-lg leading-relaxed text-paper/85">
+            Most projects start with an audit, because it tells both of us which of the others is
+            worth paying for.
+          </p>
+          <label htmlFor="service-question" className="mt-6 mb-2 block font-bold">
+            What best describes your project?
+          </label>
+          <div className="relative">
+            <select
+              id="service-question"
+              className="w-full min-w-0 appearance-none rounded-none border-2 border-paper bg-paper px-3 py-3 pr-10 text-ellipsis font-bold text-ink focus-visible:outline-offset-4 focus-visible:outline-paper"
+              value={index}
+              onChange={(event) => setIndex(Number(event.target.value))}
+            >
+              {startingPoints.map((item, i) => (
+                <option key={item.slug} value={i}>
+                  {item.problem}
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              className="pointer-events-none absolute top-1/2 right-3 size-5 -translate-y-1/2 text-ink"
+              aria-hidden="true"
+            />
+          </div>
+        </div>
+        <div aria-live="polite" className="manga-panel-red p-6 text-ink sm:p-8">
+          <p className="text-sm font-bold tracking-widest text-manga-red-deep uppercase">
+            Where to start
+          </p>
+          <h3 className="mt-3 font-display text-3xl uppercase">
+            {service?.name ?? "Web development"}
+          </h3>
+          <p className="mt-3 mb-5 max-w-prose leading-relaxed text-ink-soft">{point.answer}</p>
+          {service ? (
+            <Link
+              to="/seo-services/$slug"
+              params={{ slug: service.slug }}
+              className={buttonVariants({ variant: "primary" })}
+            >
+              View service
+            </Link>
+          ) : (
+            <Link to="/development" className={buttonVariants({ variant: "primary" })}>
+              View web development
+            </Link>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Page() {
   return (
     <SiteShell>
@@ -28,88 +158,77 @@ function Page() {
         title="SEO SERVICES"
         red="FOR CREATIVE BUSINESSES."
         slogan="DISCOVERY FOR CREATIVE WORK."
+        art={media.strategyTable}
+        action={{ label: "Find the right service", href: "#service-finder" }}
       >
-        Six services, each one for sites where the work is visual, timed to a
-        release or sold through a catalogue. If you need general SEO for another
-        kind of business, our parent company{" "}
-        <a href={site.parentUrl} className="text-ink underline underline-offset-4 hover:text-manga-red">
+        Six services, each one for sites where the work is visual, timed to a release or sold
+        through a catalogue. If you need general SEO for another kind of business, our parent
+        company{" "}
+        <a
+          href={site.parentUrl}
+          className="text-ink underline underline-offset-4 hover:text-manga-red-deep"
+        >
           {site.parentName}
         </a>{" "}
         is the better fit.
       </PageHero>
-
+      <ServiceFinder />
       <section className="border-b-[3px] border-ink">
-        <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
-          <h2 className="font-display text-3xl">What we do</h2>
-          <ol className="mt-8 divide-y-[3px] divide-ink border-y-[3px] border-ink">
-            {services.map((s) => (
-              <li key={s.slug}>
-                <Link
-                  to="/seo-services/$slug"
-                  params={{ slug: s.slug }}
-                  className="grid gap-3 py-6 hover:bg-paper-2/60 sm:grid-cols-12 sm:items-start sm:px-3"
-                >
-                  <p className="font-display text-xs text-manga-red sm:col-span-2">
-                    {s.index} · {s.mangaName}
-                  </p>
-                  <h3 className="font-display text-2xl sm:col-span-4">{s.name}</h3>
-                  <p className="text-sm leading-relaxed text-muted sm:col-span-5">{s.lede}</p>
-                  <span className="font-display text-sm text-manga-red sm:text-right">→</span>
-                </Link>
-              </li>
-            ))}
-          </ol>
+        <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-20">
+          <h2 className="origin-left -skew-x-3 font-display text-4xl uppercase sm:text-5xl">
+            What we do
+          </h2>
+          <ul className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {services.map((s) => {
+              const Icon = icons[s.slug] ?? CodeXml;
+              return (
+                <li key={s.slug}>
+                  <Link
+                    to="/seo-services/$slug"
+                    params={{ slug: s.slug }}
+                    className="manga-panel group flex h-full flex-col items-start gap-4 p-6 transition-shadow hover:shadow-[6px_6px_0_var(--color-manga-red)]"
+                  >
+                    <Icon aria-hidden="true" size={34} className="text-manga-red-deep" />
+                    <h3 className="font-display text-3xl leading-tight uppercase group-hover:text-manga-red-deep">
+                      {s.name}
+                    </h3>
+                    <p className="mb-2 leading-relaxed text-muted">{s.lede}</p>
+                    <span className="mt-auto font-bold underline decoration-manga-red decoration-2 underline-offset-4">
+                      See what’s included
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </section>
-
-      <section className="border-b-[3px] border-ink bg-paper-2/50">
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <h2 className="font-display text-3xl">Which one do you need?</h2>
-            <p className="mt-4 max-w-sm leading-relaxed text-muted">
-              Most projects start with an audit, because it tells both of us
-              which of the others is worth paying for.
-            </p>
+      <section className="border-b-[3px] border-ink bg-paper-2/45">
+        <div className="mx-auto grid max-w-7xl gap-8 px-5 py-14 sm:px-8 lg:grid-cols-[1fr_2fr] lg:gap-16 lg:py-20">
+          <div>
+            <h2 className="origin-left -skew-x-3 font-display text-4xl uppercase leading-tight sm:text-5xl">
+              The first{" "}
+              <span className="block -rotate-2 text-manga-red [font-family:var(--brush)]">
+                three months
+              </span>
+            </h2>
           </div>
-          <dl className="divide-y-[2px] divide-ink border-y-[3px] border-ink lg:col-span-8">
-            {[
-              ["The site looks right and nobody finds it", "Start with an SEO audit. If the cause is that the pages cannot be read, technical SEO follows."],
-              ["A rebuild or relaunch is coming", "Website migration, planned before the new design is signed off."],
-              ["You sell products", "Ecommerce SEO, for categories, collections and product pages."],
-              ["AI assistants describe you wrongly, or leave you out", "AI search."],
-              ["You are an agency and your client wants SEO", "White label SEO."],
-              ["The site has to be built first", "See web development."],
-            ].map(([q, a]) => (
-              <div key={q} className="grid gap-2 py-5 sm:grid-cols-[18rem_1fr]">
-                <dt className="font-display text-lg">{q}</dt>
-                <dd className="text-sm leading-relaxed text-muted">{a}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      <section className="border-b-[3px] border-ink">
-        <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
-          <h2 className="font-display text-3xl">The first three months</h2>
-          <ol className="mt-8 border-l-[5px] border-manga-red">
+          <ol className="divide-y-2 divide-ink border-y-2 border-ink">
             {first90.map((s) => (
-              <li
-                key={s.days}
-                className="grid gap-2 border-b-[2px] border-ink px-5 py-6 last:border-b-0 sm:grid-cols-[8rem_12rem_1fr]"
-              >
-                <p className="font-display text-xs text-manga-red">{s.days}</p>
-                <h3 className="font-display text-xl">{s.name}</h3>
-                <p className="text-sm leading-relaxed text-muted">{s.text}</p>
+              <li key={s.days} className="grid gap-3 py-6 sm:grid-cols-[8rem_1fr]">
+                <p className="font-bold text-manga-red-deep">{s.days}</p>
+                <div>
+                  <h3 className="text-xl font-bold leading-tight tracking-tight">{s.name}</h3>
+                  <p className="mt-2 max-w-prose leading-relaxed text-ink-soft">{s.text}</p>
+                </div>
               </li>
             ))}
           </ol>
         </div>
       </section>
-
-      <section className="bg-manga-red text-paper">
+      <section className="bg-manga-red-deep text-paper">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-5 py-14 sm:px-8 md:flex-row md:items-center">
-          <p className="max-w-xl font-display text-3xl">
+          <p className="max-w-2xl -skew-x-3 font-display text-3xl leading-tight uppercase sm:text-4xl">
             Send the site and tell us what you want it to bring in.
           </p>
           <Link to="/contact" className={buttonVariants({ variant: "invert", size: "lg" })}>

@@ -1,9 +1,9 @@
 "use client";
 
-import { type ReactNode, useEffect, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ChevronDown, Menu, X } from "lucide-react";
-import { industries, services, site } from "@/lib/site-data";
+import { ChevronDown, Mail, Menu, UserRound, X } from "lucide-react";
+import { industries, services } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { AuthSlot } from "@/components/layout/AuthSlot";
@@ -26,310 +26,265 @@ const industryColumns = (() => {
     });
   const order = (group: string) => industryGroups.indexOf(group);
   columns.forEach((column) => column.sort((x, y) => order(x) - order(y)));
-  return columns
-    .filter((column) => column.length > 0)
-    .sort((x, y) => order(x[0]) - order(y[0]));
+  return columns.filter((column) => column.length > 0).sort((x, y) => order(x[0]) - order(y[0]));
 })();
 
-type Panel = "seo" | "ind" | null;
+type Panel = "seo" | "ind" | "account" | null;
 
 export function MegaNav() {
   const [panel, setPanel] = useState<Panel>(null);
   const [mobile, setMobile] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState<Panel>(null);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const header = useRef<HTMLElement>(null);
+  const mobileToggle = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => {
+  function close() {
     setPanel(null);
     setMobile(false);
+  }
+
+  useEffect(() => {
+    close();
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    desktop.addEventListener("change", close);
+    return () => desktop.removeEventListener("change", close);
   }, [pathname]);
+
+  useEffect(() => {
+    if (!panel && !mobile) return;
+    function onPointerDown(e: PointerEvent) {
+      if (e.target instanceof Node && !header.current?.contains(e.target)) close();
+    }
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [panel, mobile]);
 
   return (
     <header
-      className="sticky top-0 z-50 overflow-visible border-b-[3px] border-ink bg-paper/95"
-      onMouseLeave={() => setPanel(null)}
+      ref={header}
+      className="dojo-header dojo-surface sticky top-0 z-50 border-b-[3px] border-ink bg-paper text-ink"
+      onKeyDown={(e) => {
+        if (e.key !== "Escape") return;
+        if (panel) {
+          header.current
+            ?.querySelector<HTMLButtonElement>('[aria-controls="dojo-' + panel + '"]')
+            ?.focus();
+          setPanel(null);
+        } else if (mobile) {
+          mobileToggle.current?.focus();
+          close();
+        }
+      }}
+      onBlur={(e) => {
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) close();
+      }}
+      onClick={(e) => {
+        if (e.target instanceof Element && e.target.closest("a")) close();
+      }}
     >
-      <div className="mx-auto flex h-[8.25rem] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
-        <Link to="/" className="flex h-full shrink-0 items-center overflow-visible py-1">
+      <div className="dojo-frame dojo-mast flex items-center justify-between">
+        <Link to="/" className="dojo-brand shrink-0" onFocus={close}>
           <picture>
             <source
               type="image/webp"
               srcSet="/logo-lockup-290.webp 290w, /logo-lockup-580.webp 580w, /logo-lockup-870.webp 870w"
-              sizes="290px"
+              sizes="(max-width: 700px) 138px, (max-width: 1160px) 152px, (max-width: 1588px) 14vw, 220px"
             />
             <img
               src="/logo-lockup.png"
               alt="Shinobi Search Dojo"
               width={1280}
               height={512}
-              className="block h-[7.25rem] w-auto max-w-none object-contain object-left lg:h-[5.5rem] xl:h-[7.25rem]"
+              className="block h-auto w-full mix-blend-multiply"
             />
           </picture>
         </Link>
-
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
-          <MegaTrigger
-            label="SEO Services"
-            open={panel === "seo"}
-            active={pathname.startsWith("/seo-services")}
-            onEnter={() => setPanel("seo")}
-          />
-          <PlainLink href="/development" label="Development" pathname={pathname} />
-          <MegaTrigger
-            label="Industries"
-            open={panel === "ind"}
-            active={pathname.startsWith("/industries")}
-            onEnter={() => setPanel("ind")}
-          />
-          <PlainLink href="/cases" label="Case Studies" pathname={pathname} />
-          <PlainLink href="/blog" label="Field Notes" pathname={pathname} />
-          <PlainLink href="/about" label="Dojo" pathname={pathname} />
-        </nav>
-
-        <div className="hidden items-center gap-3 lg:flex">
-          <AuthSlot />
-          <Link
-            to="/contact"
-            className={buttonVariants({ variant: "accent", size: "sm" })}
-          >
-            Request a review
-          </Link>
-        </div>
-
         <button
+          ref={mobileToggle}
           type="button"
-          className="inline-flex size-11 items-center justify-center border-[3px] border-ink bg-panel lg:hidden"
+          className="order-last -mr-2 grid size-11 shrink-0 place-items-center lg:hidden"
           aria-expanded={mobile}
+          aria-controls="dojo-primary"
           aria-label={mobile ? "Close menu" : "Open menu"}
-          onClick={() => setMobile((v) => !v)}
+          onClick={() => {
+            setPanel(null);
+            setMobile((open) => !open);
+          }}
         >
-          {mobile ? <X className="size-5" /> : <Menu className="size-5" />}
+          {mobile ? <X aria-hidden /> : <Menu aria-hidden size={28} strokeWidth={2.6} />}
         </button>
-      </div>
-
-      {panel ? (
-        <div
-          className="absolute inset-x-0 top-full hidden border-b-[3px] border-ink bg-paper shadow-[0_16px_0_0_rgba(12,12,16,0.08)] lg:block"
-          onMouseLeave={() => setPanel(null)}
+        <nav
+          aria-label="Primary"
+          id="dojo-primary"
+          className={cn("dojo-nav font-bold lg:flex lg:items-center", !mobile && "hidden")}
         >
-          <div className="mx-auto max-w-7xl px-6 py-7">
-            {panel === "seo" ? <SeoMega /> : null}
-            {panel === "ind" ? <IndMega /> : null}
-          </div>
-        </div>
-      ) : null}
-
-      {mobile ? (
-        <div className="max-h-[80dvh] overflow-y-auto border-t-[3px] border-ink bg-paper px-4 py-4 lg:hidden">
-          <MobileGroup
+          <Disclosure
+            id="seo"
             label="SEO Services"
-            open={mobileOpen === "seo"}
-            onToggle={() => setMobileOpen((v) => (v === "seo" ? null : "seo"))}
+            active={pathname.startsWith("/seo-services")}
+            expanded={panel === "seo"}
+            onToggle={() => setPanel(panel === "seo" ? null : "seo")}
           >
-            <Link to="/seo-services" className="block py-2 font-display text-sm text-manga-red">
-              All SEO services
-            </Link>
-            {services.map((s) => (
-              <Link
-                key={s.slug}
-                to="/seo-services/$slug"
-                params={{ slug: s.slug }}
-                className="block py-2 text-sm"
-              >
-                {s.name}
-              </Link>
-            ))}
-          </MobileGroup>
-          <Link to="/development" className="flex min-h-11 items-center font-display">
+            <PanelIntro heading="SEO services" href="/seo-services" link="All SEO services" />
+            <ul className="grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
+              {services.map((service) => (
+                <li key={service.slug}>
+                  <Link
+                    className="dojo-sub-link"
+                    to="/seo-services/$slug"
+                    params={{ slug: service.slug }}
+                  >
+                    {service.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Disclosure>
+          <Link className="dojo-nav-link" to="/development" onFocus={() => setPanel(null)}>
             Development
           </Link>
-          <MobileGroup
+          <Disclosure
+            id="ind"
             label="Industries"
-            open={mobileOpen === "ind"}
-            onToggle={() => setMobileOpen((v) => (v === "ind" ? null : "ind"))}
+            active={pathname.startsWith("/industries")}
+            expanded={panel === "ind"}
+            onToggle={() => setPanel(panel === "ind" ? null : "ind")}
           >
-            <Link to="/industries" className="block py-2 font-display text-sm text-manga-red">
-              All industries
-            </Link>
-            {industries.map((i) => (
-              <Link
-                key={i.slug}
-                to="/industries/$slug"
-                params={{ slug: i.slug }}
-                className="block py-2 text-sm"
-              >
-                {i.name}
-              </Link>
-            ))}
-          </MobileGroup>
-          <Link to="/cases" className="flex min-h-11 items-center font-display">
+            <PanelIntro heading="Industries" href="/industries" link="All industries" />
+            <div className="grid gap-x-6 md:grid-cols-3">
+              {industryColumns.map((groups, columnIndex) => (
+                <div key={columnIndex} className="space-y-8 max-lg:space-y-0">
+                  {groups.map((group) => (
+                    <div key={group}>
+                      <p className="mb-1 hidden text-xs tracking-[0.11em] text-manga-red-deep uppercase lg:block">
+                        {group}
+                      </p>
+                      <ul>
+                        {industries
+                          .filter((industry) => industry.group === group)
+                          .map((industry) => (
+                            <li key={industry.slug}>
+                              <Link
+                                className="dojo-sub-link"
+                                to="/industries/$slug"
+                                params={{ slug: industry.slug }}
+                              >
+                                {industry.name}
+                              </Link>
+                            </li>
+                          ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </Disclosure>
+          <Link className="dojo-nav-link" to="/cases" onFocus={() => setPanel(null)}>
             Case Studies
           </Link>
-          <Link to="/blog" className="flex min-h-11 items-center font-display">
+          <Link className="dojo-nav-link" to="/blog" onFocus={() => setPanel(null)}>
             Field Notes
           </Link>
-          <Link to="/about" className="flex min-h-11 items-center font-display">
-            Dojo
+          <Link className="dojo-nav-link" to="/about" onFocus={() => setPanel(null)}>
+            The Dojo
           </Link>
-          <Link
-            to="/contact"
-            className={cn(buttonVariants({ variant: "accent", size: "md" }), "mt-3 w-full")}
-          >
-            Request a review
-          </Link>
-          <p className="mt-4 text-xs text-faint">
-            {site.city} · {site.serving}
-          </p>
-        </div>
-      ) : null}
+          <div className="relative">
+            <button
+              type="button"
+              className="dojo-nav-link hidden size-11 justify-center lg:inline-flex"
+              aria-expanded={panel === "account"}
+              aria-controls="dojo-account"
+              aria-label="Client account"
+              onClick={() => setPanel(panel === "account" ? null : "account")}
+            >
+              <UserRound aria-hidden size={20} />
+            </button>
+            <div
+              id="dojo-account"
+              hidden={!mobile && panel !== "account"}
+              className="dojo-account py-3 lg:absolute lg:top-full lg:right-0 lg:border-2 lg:border-ink lg:bg-paper lg:px-5 lg:shadow-[4px_4px_0_var(--color-ink)]"
+            >
+              <AuthSlot />
+            </div>
+          </div>
+        </nav>
+        <Link
+          to="/contact"
+          onFocus={close}
+          className={cn(buttonVariants({ variant: "ink", size: "sm" }), "dojo-contact")}
+        >
+          <span className="inline-flex items-center gap-2.5">
+            <Mail aria-hidden size={18} className="max-[700px]:hidden" />
+            Get in touch
+          </span>
+        </Link>
+      </div>
     </header>
   );
 }
 
-function MegaTrigger({
+function Disclosure({
+  id,
   label,
-  open,
   active,
-  onEnter,
-}: {
-  label: string;
-  open: boolean;
-  active: boolean;
-  onEnter: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onMouseEnter={onEnter}
-      onFocus={onEnter}
-      onClick={onEnter}
-      aria-expanded={open}
-      className={cn(
-        "inline-flex items-center gap-1 px-2 xl:whitespace-nowrap py-2 font-display text-[0.78rem] tracking-wide xl:px-3",
-        open || active ? "text-manga-red" : "text-ink hover:text-manga-red",
-      )}
-    >
-      {label}
-      <ChevronDown className={cn("size-3.5 transition-transform", open && "rotate-180")} />
-    </button>
-  );
-}
-
-function PlainLink({
-  href,
-  label,
-  pathname,
-}: {
-  href: "/cases" | "/blog" | "/about" | "/development";
-  label: string;
-  pathname: string;
-}) {
-  const active = pathname === href || pathname.startsWith(`${href}/`);
-  return (
-    <Link
-      to={href}
-      className={cn(
-        "px-2 py-2 font-display xl:whitespace-nowrap text-[0.78rem] tracking-wide xl:px-3",
-        active ? "text-manga-red" : "text-ink hover:text-manga-red",
-      )}
-    >
-      {label}
-    </Link>
-  );
-}
-
-function SeoMega() {
-  return (
-    <div className="grid gap-8 lg:grid-cols-12">
-      <div className="lg:col-span-9">
-        <p className="font-display text-xs tracking-[0.18em] text-manga-red">SEO SERVICES</p>
-        <ul className="mt-3 grid gap-1 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((s) => (
-            <li key={s.slug}>
-              <Link
-                to="/seo-services/$slug"
-                params={{ slug: s.slug }}
-                className="block border-[2px] border-transparent px-2 py-2 hover:border-ink hover:bg-panel"
-              >
-                <span className="font-display text-sm">{s.name}</span>
-                <span className="mt-0.5 block text-xs text-muted">{s.mangaName}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div className="manga-panel-red p-4 lg:col-span-3">
-        <p className="font-display text-xl">Not sure which?</p>
-        <p className="mt-2 text-sm text-muted">
-          The services page says which one fits which problem.
-        </p>
-        <Link
-          to="/seo-services"
-          className="mt-4 inline-block font-display text-sm text-manga-red"
-        >
-          All SEO services →
-        </Link>
-      </div>
-    </div>
-  );
-}
-
-function IndMega() {
-  return (
-    <div className="grid gap-8 md:grid-cols-3">
-      {industryColumns.map((groups, columnIndex) => (
-        <div key={columnIndex} className="space-y-8">
-          {groups.map((g) => (
-            <div key={g}>
-              <p className="font-display text-xs tracking-[0.18em] text-manga-red">
-                {g.toUpperCase()}
-              </p>
-              <ul className="mt-3 space-y-1">
-                {industries
-                  .filter((i) => i.group === g)
-                  .map((i) => (
-                    <li key={i.slug}>
-                      <Link
-                        to="/industries/$slug"
-                        params={{ slug: i.slug }}
-                        className="block px-2 py-2 hover:bg-panel"
-                      >
-                        <span className="font-display text-sm">{i.name}</span>
-                        <span className="mt-0.5 block text-xs text-muted">{i.mangaName}</span>
-                      </Link>
-                    </li>
-                  ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function MobileGroup({
-  label,
-  open,
+  expanded,
   onToggle,
   children,
 }: {
+  id: "seo" | "ind";
   label: string;
-  open: boolean;
+  active: boolean;
+  expanded: boolean;
   onToggle: () => void;
   children: ReactNode;
 }) {
   return (
-    <div className="border-b border-ink/15 py-1">
+    <div>
       <button
         type="button"
+        aria-expanded={expanded}
+        aria-controls={"dojo-" + id}
+        className={cn("dojo-nav-link inline-flex", active && "text-manga-red-deep")}
         onClick={onToggle}
-        className="flex min-h-11 w-full items-center justify-between font-display"
       >
         {label}
-        <ChevronDown className={cn("size-4", open && "rotate-180")} />
+        <ChevronDown
+          aria-hidden
+          size={15}
+          strokeWidth={2.8}
+          className={cn("transition-transform", expanded && "rotate-180")}
+        />
       </button>
-      {open ? <div className="pb-3 pl-2">{children}</div> : null}
+      <div className="dojo-panel" id={"dojo-" + id} hidden={!expanded}>
+        <div className="dojo-frame grid items-start lg:grid-cols-[23%_1fr] lg:gap-7">
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function PanelIntro({
+  heading,
+  href,
+  link,
+}: {
+  heading: string;
+  href: "/seo-services" | "/industries";
+  link: string;
+}) {
+  return (
+    <div>
+      <p className="mb-3 hidden -skew-x-6 font-display text-[clamp(2rem,3vw,3rem)] leading-none font-normal uppercase lg:block">
+        {heading}
+      </p>
+      <Link
+        to={href}
+        className="inline-flex min-h-11 items-center underline decoration-manga-red decoration-2 underline-offset-4"
+      >
+        {link}
+      </Link>
     </div>
   );
 }

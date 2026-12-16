@@ -4,9 +4,11 @@ import { SiteFooter } from "./SiteFooter";
 
 export function SiteShell({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-dvh flex-col bg-paper text-ink">
+    <div className="dojo-surface flex min-h-dvh flex-col text-ink">
       <SiteHeader />
-      <main className="flex-1">{children}</main>
+      <main id="main" className="min-w-0 flex-1">
+        {children}
+      </main>
       <SiteFooter />
     </div>
   );

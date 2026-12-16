@@ -1,3 +1,4 @@
+import { media } from "@/lib/media";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Kicker } from "@/components/content/Editorial";
 import { PageHero } from "@/components/content/PageHero";
@@ -25,6 +26,18 @@ export const Route = createFileRoute("/industries/$slug")({
   }),
 });
 
+const covers = {
+  gaming: { art: media.heroShinobi, treatment: "screen" },
+  "film-production": { art: media.heroPoster, treatment: "film" },
+  "animation-vfx": { art: media.heroShinobi, treatment: "animation", focus: "center 4%" },
+  "music-entertainment": { art: media.kanjiSplash, treatment: "record", focus: "33% 50%" },
+  "media-publishing": { art: media.fieldNotes, treatment: "audio" },
+  "arts-culture": { art: media.kanjiSplash, treatment: "print" },
+  "events-experiential": { art: media.heroPoster, treatment: "ticket", focus: "right center" },
+  "creative-agencies": { art: media.caseHelio, treatment: "photo" },
+  "fashion-lifestyle": { art: media.heroShinobi, treatment: "print", focus: "center 42%" },
+} as const;
+
 /** Says plainly what proof exists for this sector. Reads src/content/proof-and-people.ts. */
 function Proof({ slug }: { slug: string }) {
   const own = creativeCases.filter((c) => c.sectors.includes(slug));
@@ -33,10 +46,8 @@ function Proof({ slug }: { slug: string }) {
     <section className="border-b-[3px] border-ink bg-ink text-paper">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <p className="text-[0.72rem] font-medium uppercase tracking-[0.16em] text-manga-red">
-            Proof
-          </p>
-          <h2 className="mt-3 font-display text-3xl leading-tight text-paper">
+          <p className="text-sm font-bold uppercase tracking-[0.15em] text-red-400">Proof</p>
+          <h2 className="mt-4 -skew-x-3 font-display text-4xl uppercase leading-tight text-paper">
             What we can show you in this sector
           </h2>
         </div>
@@ -44,8 +55,8 @@ function Proof({ slug }: { slug: string }) {
           {own.map((c) => (
             <div key={c.client} className="border-[3px] border-paper/35 p-5">
               <p className="font-display text-xl">{c.client}</p>
-              <p className="mt-2 text-sm leading-relaxed text-paper/75">{c.problem}</p>
-              <ul className="mt-3 space-y-1 text-sm text-paper/75">
+              <p className="mt-2 text-base leading-relaxed text-paper/85">{c.problem}</p>
+              <ul className="mt-3 space-y-1 text-base text-paper/85">
                 {c.work.map((w) => (
                   <li key={w}>{w}</li>
                 ))}
@@ -56,7 +67,7 @@ function Proof({ slug }: { slug: string }) {
             </div>
           ))}
           {own.length === 0 ? (
-            <p className="max-w-prose leading-relaxed text-paper/75">
+            <p className="max-w-prose text-lg leading-relaxed text-paper/85">
               {parent.length > 0
                 ? `Shinobi has no case study of its own in this sector yet. The nearest work is below. It was done by the same team for clients of ${site.parentName}, our parent company.`
                 : "No case study from this sector is published yet. When a client agrees to one, it will go here."}
@@ -64,15 +75,15 @@ function Proof({ slug }: { slug: string }) {
           ) : null}
           {parent.map((c) => (
             <div key={c.id} className="border-[3px] border-paper/35 p-5">
-              <p className="text-[0.7rem] uppercase tracking-wider text-paper/60">
+              <p className="text-sm font-bold uppercase tracking-wide text-paper/80">
                 {c.sector} · {c.period} · {site.parentName}
               </p>
               <p className="mt-1 font-display text-xl">{c.named ? c.clientName : c.description}</p>
               <p className="mt-2">
-                <span className="font-display text-2xl text-manga-red">{c.result}</span>{" "}
-                <span className="text-sm text-paper/75">{c.resultLabel}</span>
+                <span className="font-display text-4xl text-red-400">{c.result}</span>{" "}
+                <span className="text-base text-paper/85">{c.resultLabel}</span>
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-paper/75">{c.summary}</p>
+              <p className="mt-2 text-base leading-relaxed text-paper/85">{c.summary}</p>
               <a
                 href={c.parentUrl}
                 className="mt-3 inline-block text-sm underline underline-offset-4 hover:text-manga-red"
@@ -81,8 +92,13 @@ function Proof({ slug }: { slug: string }) {
               </a>
             </div>
           ))}
-          <Link to="/cases" className="inline-block font-display text-sm text-manga-red underline underline-offset-4">
-            {own.length + parent.length > 0 ? "See every case study" : `See the ${site.parentName} results we can show`}
+          <Link
+            to="/cases"
+            className="inline-block text-base font-bold text-paper underline decoration-red-400 underline-offset-4 hover:text-red-300"
+          >
+            {own.length + parent.length > 0
+              ? "See every case study"
+              : `See the ${site.parentName} results we can show`}
           </Link>
         </div>
       </div>
@@ -99,9 +115,11 @@ function Page() {
   return (
     <SiteShell>
       <PageHero
+        {...covers[i.slug as keyof typeof covers]}
+        action={{ label: "Request an SEO review", href: "/contact" }}
         chapter="09"
         jp="領域"
-        kicker={`${i.mangaName} · ${i.name}`}
+        kicker={i.name}
         title={i.h1}
         red={i.h1Red}
         slogan={i.slogan}
@@ -124,7 +142,7 @@ function Page() {
                     <Link
                       to="/blog/$slug"
                       params={{ slug: n.slug }}
-                      className="text-sm underline decoration-ink/30 underline-offset-4 hover:text-manga-red"
+                      className="text-base underline decoration-manga-red underline-offset-4 hover:text-manga-red-deep"
                     >
                       {n.title}
                     </Link>
@@ -142,7 +160,7 @@ function Page() {
                     <Link
                       to="/seo-services/$slug"
                       params={{ slug: s.slug }}
-                      className="text-sm underline decoration-ink/30 underline-offset-4 hover:text-manga-red"
+                      className="text-base underline decoration-manga-red underline-offset-4 hover:text-manga-red-deep"
                     >
                       {s.name}
                     </Link>
@@ -159,7 +177,7 @@ function Page() {
                   <Link
                     to="/industries/$slug"
                     params={{ slug: r.slug }}
-                    className="text-sm underline decoration-ink/30 underline-offset-4 hover:text-manga-red"
+                    className="text-base underline decoration-manga-red underline-offset-4 hover:text-manga-red-deep"
                   >
                     {r.name}
                   </Link>
@@ -170,9 +188,11 @@ function Page() {
         </div>
       </section>
 
-      <section className="bg-manga-red text-paper">
+      <section className="bg-manga-red-deep text-paper">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-5 py-14 sm:px-8 md:flex-row md:items-center">
-          <p className="max-w-xl font-display text-3xl">{i.cta}</p>
+          <p className="max-w-2xl -skew-x-3 font-display text-3xl uppercase leading-tight sm:text-4xl">
+            {i.cta}
+          </p>
           <Link to="/contact" className={buttonVariants({ variant: "invert", size: "lg" })}>
             Request a review
           </Link>
